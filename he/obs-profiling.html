@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Universal Profiling ברמת הקרנל</title>
+<link rel="stylesheet" href="../css/eweb-he.css">
+<style>
+  /* left dark flamegraph window (LTR) */
+  .span{position:absolute;left:72px;top:56px;width:548px;height:556px;z-index:2;background:var(--ink);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--slate-l);color:#fff;padding:16px 18px;display:flex;flex-direction:column;font-family:'Inter',var(--sans);direction:ltr;text-align:left}
+  .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px}
+  .hd b{font:600 15.5px 'Inter',var(--sans);letter-spacing:-.2px}
+  .hd span{font:500 10px var(--mono);color:var(--teal);letter-spacing:.05em}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .kpis .l{font:500 9px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#98A2B3}
+  .kpis .v{font:600 20px 'Inter',var(--sans);letter-spacing:-.6px;color:#fff;margin-top:2px}
+  .kpis .v.p{color:var(--pink-l)}.kpis .v.t{color:var(--teal)}
+  .fg-lbl{font:600 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#98A2B3;margin:14px 0 6px;display:flex;justify-content:space-between}
+  .fg{display:flex;flex-direction:column;gap:4px;font:500 10px var(--mono)}
+  .frow{display:flex;gap:3px;height:23px}
+  .fbar{display:flex;align-items:center;padding:0 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff;border:1px solid rgba(255,255,255,.15)}
+  .fbar.k{background:#2A3142}
+  .fbar.r{background:#0B64DD}
+  .fbar.a{background:#028582}
+  .fbar.hot{background:var(--pink);border-color:#fff;font-weight:600}
+  .topfn{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;flex:1}
+  .topfn .thd{display:grid;grid-template-columns:1.7fr .6fr .8fr;font:600 9px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#98A2B3;padding-bottom:5px}
+  .trow{display:grid;grid-template-columns:1.7fr .6fr .8fr;font:400 10.5px var(--mono);padding:6px 0;border-top:1px solid rgba(255,255,255,.08);color:#E6E9EF;align-items:center}
+  .trow.hi{color:#fff;font-weight:600}
+  .trow .p{color:var(--pink-l)}.trow .t{color:var(--teal)}
+  .foot-tag{margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;font:400 10px var(--mono);color:#98A2B3}
+  .foot-tag b{color:var(--teal)}
+  /* right narrative (RTL) */
+  .right{position:absolute;left:660px;right:72px;top:56px;z-index:2}
+  h1{font-size:44px;margin-top:12px}
+  .sub{font-size:16.5px;max-width:540px;margin-top:12px}
+  .pts{margin-top:18px;border-top:1px solid var(--ink)}
+  .pt{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .pt i{display:block;width:10px;height:10px;margin-top:6px}
+  .pt b{display:block;font:700 15.5px var(--sans);color:var(--ink)}
+  .pt span{display:block;font-size:12.5px;line-height:1.45;color:var(--char);margin-top:2px}
+  .langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;direction:ltr;justify-content:flex-end}
+  .langs span{font:500 10.5px var(--mono);border:1px solid var(--line);background:var(--bg);padding:4px 8px;color:var(--char)}
+  .dxrow{position:absolute;left:660px;right:72px;top:594px;z-index:2}
+</style>
+</head>
+<body data-foot="Signals · Universal Profiling · eBPF">
+<div class="span in2" data-d="2">
+  <div class="hd"><b>Universal Profiling · Flamegraph</b><span>↗ Correlated · trace 9c41e0</span></div>
+  <div class="kpis">
+    <div><div class="l">Agent Overhead</div><div class="v t">&lt; 0.8% CPU</div></div>
+    <div><div class="l">Top Bottleneck</div><div class="v p">38.4% CPU</div></div>
+    <div><div class="l">Wasted Cloud Spend</div><div class="v p">$14,200 / yr</div></div>
+  </div>
+  <div class="fg-lbl"><span>Whole-system stack · Kernel → Runtime → App</span><span>checkout-worker (prod)</span></div>
+  <div class="fg">
+    <div class="frow"><div class="fbar k" style="width:100%">linux_kernel · root (100% · 48 vCPU)</div></div>
+    <div class="frow"><div class="fbar k" style="width:24%">tcp_sendmsg / tls (24%)</div><div class="fbar r" style="width:76%">jvm_runtime · libjvm.so · worker_pool (76%)</div></div>
+    <div class="frow"><div class="fbar k" style="width:24%">sock_write_iter</div><div class="fbar a" style="width:26%">Jackson.writeValue (26%)</div><div class="fbar a" style="width:50%">CheckoutHandler.processOrder (50%)</div></div>
+    <div class="frow"><div class="fbar k" style="width:24%;opacity:.45">sk_stream</div><div class="fbar a" style="width:26%;opacity:.75">UTF8JsonGenerator</div><div class="fbar hot" style="width:38.4%">▲ RegexCouponValidator.match() · 38.4%</div><div class="fbar a" style="width:11.6%">db_exec</div></div>
+  </div>
+  <div class="topfn">
+    <div class="thd"><span>Hot-path Function</span><span>Self CPU</span><span>Annualized Cost</span></div>
+    <div class="trow hi"><span>RegexCouponValidator.match</span><span class="p">38.4%</span><span class="p">$14,200 / yr</span></div>
+    <div class="trow"><span>UTF8JsonGenerator.writeString</span><span>14.1%</span><span>$5,180 / yr</span></div>
+    <div class="trow"><span>libssl.so · aesni_cbc_sha256</span><span>9.6%</span><span>$3,540 / yr</span></div>
+    <div class="trow"><span>vmlinux · copy_user_generic</span><span class="t">4.2%</span><span class="t">$1,550 / yr</span></div>
+  </div>
+  <div class="foot-tag"><span>eBPF kernel profiler · zero code changes</span><b>−18.6 tCO₂e / yr</b></div>
+</div>
+<div class="right">
+  <div class="eyebrow in1" data-d="3">Signals · <b>Universal Profiling</b></div>
+  <h1 class="in2"><span dir="ltr">Traces</span> מראים איפה. <span class="b">Profiling מצביע על שורת הקוד.</span></h1>
+  <p class="sub in3" data-d="3">פרופיילינג רציף (Always-On) מבוסס eBPF באפס אינסטרומנטציה בפרודקשן: חושף בדיוק איזו פונקציה שורפת CPU, מאטה תגובות ומנפחת את חשבון הענן.</p>
+  <div class="pts in4" data-d="2">
+    <div class="pt"><i class="sw" style="background:var(--blue)"></i><div><b>אפס שינויי קוד, עובד רציף בפרודקשן</b><span>פריסה חד-פעמית ברמת הקרנל של Linux עם תקורה של פחות מ-1% CPU: בלי SDK, בלי קומפילציה מחדש ובלי צורך ב-Debug Symbols.</span></div></div>
+    <div class="pt"><i class="sw" style="background:var(--pink)"></i><div><b>נראות מלאה מהקרנל ועד קוד האפליקציה</b><span>מאחד קריאות קרנל, ספריות C/C++/Rust וקוד עסקי ב-Flamegraph אחד שמקושר ישירות ל-Traces ב-APM וללוגים.</span></div></div>
+    <div class="pt"><i class="sw" style="background:var(--teal-d)"></i><div><b>תרגום ישיר של שורות קוד לדולרים בענן</b><span>מחשב כמה עולה כל פונקציה בחשבון הענן השנתי ובפליטת פחמן, כדי שצוותי R&amp;D יתקנו את מה שבאמת מזיז את המחט.</span></div></div>
+  </div>
+  <div class="langs in5" data-d="3">
+    <span>Java / JVM</span><span>Go</span><span>Python</span><span>Node.js</span><span>Rust</span><span>C / C++</span><span>PHP</span><span>Ruby</span><span>Linux Kernel</span>
+  </div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">סוגר שטחים מתים</span><p>גם רכיבי צד-שלישי, Sidecars ומנועי DB שאין לכם גישה לקוד שלהם נחשפים מיד ב-Flamegraph ברגע שהסוכן עולה.</p></div>
+</div>
+<script src="../js/eweb.js"></script>
+<script src="../js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 640, y: 8, w: 280, h: 180, seed: 53, blobs: 3, thr: .58}); })();
+</script>
+</body>
+</html>

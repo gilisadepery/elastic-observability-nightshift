@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Unified Infrastructure &amp; Fleet</title>
+<link rel="stylesheet" href="css/eweb.css">
+<style>
+  h1{font-size:42px;max-width:540px;line-height:1.05}
+  .sub{font-size:15px;line-height:1.44;max-width:520px;margin-top:8px}
+  .cols{position:absolute;left:72px;top:270px;width:540px;display:grid;grid-template-columns:1fr 1fr;gap:14px;z-index:2}
+  .c{border:1px solid var(--line);background:#fff;padding:11px 13px 10px}
+  .c.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+  .c .tag{display:flex;align-items:center;gap:8px}.c.ink .tag{color:#fff}
+  .c h3{font:600 17px var(--sans);letter-spacing:-.4px;margin:7px 0 4px}
+  .c p{font-size:12px;line-height:1.45;color:var(--grey)}.c.ink p{color:#C5CBD6}
+  .c ul{list-style:none;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+  .c.ink ul{border-color:rgba(255,255,255,.18)}
+  .c li{font:400 11.5px/1.38 var(--sans);color:var(--char);padding:2px 0 2px 12px;position:relative}
+  .c.ink li{color:#E6E9EF}
+  .c li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:1px;background:var(--ink)}
+  .c.ink li::before{background:var(--teal)}
+  .c li b{font-weight:600;color:var(--ink)}.c.ink li b{color:#fff}
+  /* right fleet & infra window */
+  .win{position:absolute;left:640px;right:72px;top:56px;height:448px;z-index:2;background:#fff;border:1px solid var(--ink);box-shadow:10px 10px 0 var(--slate-l);display:flex;flex-direction:column;overflow:hidden}
+  .bar{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--line);background:var(--bg);font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--grey)}
+  .tl{display:flex;gap:5px;align-items:center}.tl i{width:9px;height:9px;border-radius:50%;border:1px solid var(--ink);display:block}
+  .sum{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding:10px 14px;gap:10px;background:#fff}
+  .sum .l{font:500 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+  .sum .v{font:600 22px var(--sans);letter-spacing:-.8px;color:var(--ink);margin-top:2px}
+  .sum .v.b{color:var(--blue)}.sum .v.t{color:var(--teal-d)}
+  .sec-hd{padding:8px 14px 4px;display:flex;justify-content:space-between;font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+  .grid{padding:4px 14px 10px;display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+  .cell{height:24px;border:1px solid rgba(29,30,36,.12);background:#E3FCEF;position:relative}
+  .cell.m{background:#D9E8FF}.cell.w{background:#FFF1B8}.cell.h{background:var(--pink);border-color:var(--ink)}
+  .callout{margin:0 14px 10px;padding:6px 10px;background:var(--bg);border-left:3px solid var(--pink);font:500 10.5px var(--mono);color:var(--ink);display:flex;justify-content:space-between}
+  .callout span{color:var(--grey)}
+  .pol{border-top:1px solid var(--ink);padding:8px 14px;flex:1;background:var(--bg)}
+  .pol-hd{display:flex;justify-content:space-between;font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+  .prow{display:grid;grid-template-columns:1.4fr .9fr .8fr 74px;gap:8px;align-items:center;font:400 10.5px var(--mono);color:var(--char);padding:5px 0;border-bottom:1px solid var(--line)}
+  .prow:last-child{border-bottom:none}
+  .prow b{color:var(--ink);font-weight:600}
+  .pill{font:600 9.5px var(--mono);padding:2px 6px;text-align:center;border:1px solid var(--teal-d);color:var(--teal-d);background:#fff}
+  .bands{position:absolute;left:72px;right:72px;top:528px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;z-index:2}
+  .bands div{border-top:1px solid var(--ink);padding-top:8px}
+  .bands b{display:block;font:600 13.5px var(--sans);letter-spacing:-.3px;color:var(--ink)}
+  .bands span{display:block;font-size:11.5px;line-height:1.4;color:var(--char);margin-top:2px}
+  .dxrow{position:absolute;left:72px;right:72px;top:630px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="Signals · Infrastructure, Integrations &amp; Fleet">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Signals · <b>Infrastructure &amp; Fleet</b></div>
+  <h1 class="in2">Every host, cloud &amp; pod. <span class="b">One Fleet.</span></h1>
+  <p class="sub in3" data-d="3">Unified visibility across cloud-native and 3-tier architectures, backed by 500+ turnkey integrations and central policy management at scale.</p>
+</div>
+<div class="cols" data-d="2">
+  <div class="c in3">
+    <div class="tag"><i class="sw" style="background:var(--blue)"></i>Infrastructure</div>
+    <h3>Cloud-native to bare metal</h3>
+    <p>Isolate noisy neighbors, saturation, and failing nodes across hybrid estates in seconds.</p>
+    <ul data-d="3">
+      <li><b>AWS, Azure &amp; GCP</b> native cloud services</li>
+      <li><b>Kubernetes</b> clusters, namespaces &amp; pods</li>
+      <li><b>Linux, Windows &amp; VMs</b> alongside DBs &amp; queues</li>
+    </ul>
+  </div>
+  <div class="c ink in4">
+    <div class="tag"><i class="sw" style="background:var(--teal)"></i>Fleet &amp; Ingest</div>
+    <h3>Central management at scale</h3>
+    <p>Manage thousands of Elastic Agents and EDOT OpenTelemetry collectors from one control plane.</p>
+    <ul data-d="3">
+      <li><b>500+ integrations</b> with OOTB dashboards</li>
+      <li><b>One-click runtime policies</b> &amp; rolling upgrades</li>
+      <li><b>Single agent</b> for logs, metrics, traces &amp; security</li>
+    </ul>
+  </div>
+</div>
+<div class="win in3" data-d="2">
+  <div class="bar"><span class="tl"><i></i><i></i><i></i> &nbsp;Infrastructure Inventory &amp; Fleet</span><span>prod-global · live</span></div>
+  <div class="sum">
+    <div><div class="l">Managed Agents</div><div class="v b">4,820</div></div>
+    <div><div class="l">Healthy</div><div class="v t">99.96%</div></div>
+    <div><div class="l">Integrations</div><div class="v">38 active</div></div>
+    <div><div class="l">Clouds / K8s</div><div class="v">AWS · GCP · EKS</div></div>
+  </div>
+  <div class="sec-hd"><span>Host &amp; Pod CPU Saturation Map · grouped by cluster</span><span>500+ OOTB integrations</span></div>
+  <div class="grid">
+    <i class="cell"></i><i class="cell"></i><i class="cell m"></i><i class="cell"></i><i class="cell"></i><i class="cell m"></i><i class="cell"></i><i class="cell w"></i><i class="cell"></i><i class="cell"></i><i class="cell m"></i><i class="cell"></i>
+    <i class="cell m"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell h"></i><i class="cell w"></i><i class="cell"></i><i class="cell"></i><i class="cell m"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i>
+    <i class="cell"></i><i class="cell"></i><i class="cell m"></i><i class="cell"></i><i class="cell w"></i><i class="cell"></i><i class="cell"></i><i class="cell m"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell m"></i>
+  </div>
+  <div class="callout"><b>▲ eks-prod-eu-node-14 · CPU 94.2% (ML anomaly score 91)</b><span>pod: checkout-worker-7f9b</span></div>
+  <div class="pol">
+    <div class="pol-hd"><span>Active Fleet Policies</span><span>One-click rollout</span></div>
+    <div class="prow"><b>prod-k8s-edot-collector</b><span>2,140 agents</span><span>OTel + K8s + Logs</span><span class="pill">HEALTHY</span></div>
+    <div class="prow"><b>aws-cloud-integrations</b><span>420 agents</span><span>ALB · RDS · Lambda</span><span class="pill">HEALTHY</span></div>
+    <div class="prow"><b>core-linux-databases</b><span>2,260 agents</span><span>Postgres · Redis · Kafka</span><span class="pill">v9.6 LIVE</span></div>
+  </div>
+</div>
+<div class="bands" data-d="3">
+  <div class="in5"><b>500+ turnkey packs</b><span>Dashboards, ingest pipelines, and alert rules ship pre-built for every major stack.</span></div>
+  <div class="in5"><b>OpenTelemetry + Fleet</b><span>Manage upstream EDOT collectors and Elastic Agents side by side in Fleet.</span></div>
+  <div class="in5"><b>Zero-touch upgrades</b><span>Push policy updates, new log paths, or version upgrades across thousands of hosts in one click.</span></div>
+  <div class="in5"><b>Agentic infra content</b><span>Out-of-the-box MCP tools, prompts, and workflows understand host and K8s topology.</span></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">Why ops teams consolidate here</span><p>Instead of separate agents for infra metrics, log shipping, and APM, <b>one Fleet-managed collector</b> handles all telemetry with central governance.</p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">Already running OTel or Prometheus?</span><p>Point existing OTel collectors or Prometheus <code>remote_write</code> straight at Elastic — zero rip-and-replace.</p></div>
+</div>
+<script src="js/eweb.js"></script>
+<script src="js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 430, y: 10, w: 210, h: 200, seed: 35, blobs: 3, thr: .58}); })();
+</script>
+</body>
+</html>

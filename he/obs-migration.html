@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>מעבר מ-Datadog או מ-Grafana בן לילה</title>
+<link rel="stylesheet" href="../css/eweb-he.css">
+<style>
+  h1{font-size:46px;max-width:540px}
+  .sub{font-size:16.5px;max-width:520px;margin-top:10px}
+  .steps{position:absolute;right:72px;top:248px;width:530px;display:flex;flex-direction:column;gap:12px;z-index:2}
+  .step{border:1px solid var(--line);background:#fff;padding:13px 16px;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+  .step.hi{border-color:var(--ink);box-shadow:-6px 6px 0 var(--blue-l)}
+  .step .num{font:600 26px/1 'Inter',var(--sans);letter-spacing:-1px;color:var(--blue);direction:ltr}
+  .step h3{font:700 16px var(--sans);color:var(--ink)}
+  .step p{font-size:12.5px;line-height:1.45;color:var(--char);margin-top:3px}
+  /* left live migration card (LTR) */
+  .win{position:absolute;left:72px;right:640px;top:56px;height:520px;z-index:2;background:var(--ink);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--slate-l);color:#fff;padding:18px 20px;display:flex;flex-direction:column;direction:ltr;text-align:left}
+  .whd{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .whd b{font:600 15.5px 'Inter',var(--sans)}
+  .whd .tag-t{font:600 10px var(--mono);padding:3px 8px;background:rgba(72,239,207,.14);border:1px solid var(--teal);color:var(--teal);letter-spacing:.05em;text-transform:uppercase}
+  .route{margin-top:14px;background:#151821;border:1px solid rgba(255,255,255,.12);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;font:600 12px var(--mono)}
+  .route .src{color:#C5CBD6}.route .arr{color:var(--teal)}.route .dst{color:#fff}
+  .prog-wrap{margin-top:12px}
+  .prog-lbl{display:flex;justify-content:space-between;font:500 10px var(--mono);color:#98A2B3;margin-bottom:5px}
+  .prog-lbl b{color:var(--teal)}
+  .prog{height:7px;background:#262A36;overflow:hidden}
+  .prog i{display:block;height:100%;width:94%;background:linear-gradient(90deg,var(--blue),var(--teal))}
+  .mlist{margin-top:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .mrow{background:#151821;border:1px solid rgba(255,255,255,.1);padding:9px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+  .mrow .mn{font:500 12.5px 'Inter',var(--sans);color:#fff}
+  .mrow .ms{display:block;font:400 10px var(--mono);color:#98A2B3;margin-top:2px}
+  .mpill{font:600 9.5px var(--mono);padding:3px 8px;letter-spacing:.05em;text-transform:uppercase}
+  .mpill.done{background:rgba(72,239,207,.14);color:var(--teal);border:1px solid rgba(72,239,207,.45)}
+  .mpill.rdy{background:rgba(11,100,221,.25);color:#9CC4FF;border:1px solid rgba(11,100,221,.6)}
+  .wfoot{margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;font:500 11px var(--mono);color:#C5CBD6}
+  .wfoot b{color:var(--teal)}
+  .dxrow{position:absolute;left:72px;right:72px;top:608px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="אימוץ מהיר · הסבה אוטומטית">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">אימוץ מהיר · <b>הסבה אוטומטית ללא חיכוך</b></div>
+  <h1 class="in2">עוברים מ-Datadog או מ-Grafana <span class="b">בן לילה.</span></h1>
+  <p class="sub in3" data-d="3">תרגום אוטומטי של דשבורדים, ויזואליזציות, שאילתות PromQL וחוקי התראה ישירות ל-Elastic, תוך חיתוך דרמטי בעלויות ובמורכבות תוך פחות מיום.</p>
+</div>
+<div class="win in3" data-d="2">
+  <div class="whd"><b>Migration Assistant · Live Run</b><span class="tag-t">Complete in &lt; 1 day</span></div>
+  <div class="route"><span class="src">Datadog / Grafana</span><span class="arr">─── auto-convert ──▶</span><span class="dst">Elastic Observability</span></div>
+  <div class="prog-wrap">
+    <div class="prog-lbl"><span>Converting 142 dashboards · 86 alert rules</span><b>94% complete</b></div>
+    <div class="prog"><i></i></div>
+  </div>
+  <div class="mlist">
+    <div class="mrow"><div><span class="mn">Infrastructure Overview Dashboard</span><span class="ms">Grafana JSON · 18 PromQL panels + cluster variables</span></div><span class="mpill done">Migrated</span></div>
+    <div class="mrow"><div><span class="mn">CPU Saturation Alert — p95 &gt; 80%</span><span class="ms">Datadog Monitor → Elastic ES|QL + Slack route</span></div><span class="mpill done">Migrated</span></div>
+    <div class="mrow"><div><span class="mn">APM Service Map &amp; Checkout Latency</span><span class="ms">Datadog APM view → Native OTel Service Map</span></div><span class="mpill done">Migrated</span></div>
+    <div class="mrow"><div><span class="mn">Payment Error Rate SLO Burn Alert</span><span class="ms">Multi-window burn rule → Kibana SLO</span></div><span class="mpill rdy">Ready</span></div>
+    <div class="mrow"><div><span class="mn">Kubernetes Node &amp; Pod Health</span><span class="ms">24 panels → Kibana Lens + OTel K8s pack</span></div><span class="mpill rdy">Ready</span></div>
+  </div>
+  <div class="wfoot"><span>Zero per-host or custom-metric surprise bills</span><b>~50% lower TCO</b></div>
+</div>
+<div class="steps" data-d="2">
+  <div class="step in3">
+    <div class="num">01</div>
+    <div><h3>חיבור לסביבה הקיימת</h3><p>מכוונים את כלי ההסבה לחשבון ה-Datadog או לשרת ה-Grafana עם מפתח API לקריאה בלבד, באפס השבתה לייצור.</p></div>
+  </div>
+  <div class="step hi in4">
+    <div class="num">02</div>
+    <div><h3>המרה אוטומטית של דשבורדים וחוקים</h3><p>פאנלים, משתנים (Variables), סיפי התראה ושאילתות PromQL מתורגמים אוטומטית לתצוגות Kibana ולשאילתות ES|QL.</p></div>
+  </div>
+  <div class="step in5">
+    <div class="num">03</div>
+    <div><h3>עולים לאוויר ב-Kibana באותו היום</h3><p>צוותי ה-SRE והפיתוח ממשיכים לעבוד מול תמונת המצב המוכרת להם, רק עם קורלציה מלאה ללוגים וסוכני AI מובנים.</p></div>
+  </div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">מסיר את החסם מספר 1 במעבר</span><p>ארגונים לא נשארים ב-Datadog כי הם אוהבים את החשבונית, אלא בגלל החשש לשכתב 150 דשבורדים ידנית. <b>ההסבה האוטומטית מפרקת את החומה הזו.</b></p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">אימות במקביל בספרינט אחד</span><p>אפשר לאמת את הדשבורדים וההתראות שהוסבו מול זרם OTel או Prometheus חי ב-POC קצר לפני שמכבים את המערכת הישנה.</p></div>
+</div>
+<script src="../js/eweb.js"></script>
+<script src="../js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 650, y: 10, w: 200, h: 190, seed: 59, blobs: 3, thr: .58}); })();
+</script>
+</body>
+</html>

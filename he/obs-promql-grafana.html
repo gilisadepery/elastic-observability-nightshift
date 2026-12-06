@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>תמיכה מובנית ב-PromQL וב-Grafana</title>
+<link rel="stylesheet" href="../css/eweb-he.css">
+<style>
+  h1{font-size:45px;max-width:560px}
+  .sub{font-size:16px;max-width:540px;margin-top:10px}
+  .stats{position:absolute;right:72px;top:248px;width:540px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;z-index:2}
+  .st{background:#fff;border:1px solid var(--line);padding:12px 14px}
+  .st .v{font:600 36px/1 'Inter',var(--sans);letter-spacing:-1.4px;color:var(--blue);direction:ltr;display:inline-block}
+  .st.t .v{color:var(--teal-d)}.st.p .v{color:var(--pink)}
+  .st b{display:block;font:700 13px var(--sans);color:var(--ink);margin-top:6px}
+  .st span{display:block;font-size:11.5px;line-height:1.38;color:var(--grey);margin-top:2px}
+  .qcmp{position:absolute;right:72px;top:384px;width:540px;border:1px solid var(--ink);background:#fff;padding:12px 14px;z-index:2}
+  .qcmp .hd{display:flex;justify-content:space-between;font:600 11px var(--sans);color:var(--grey);margin-bottom:8px}
+  .qcmp .hd b{color:var(--ink);font-weight:700}
+  .qline{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font:500 10.2px var(--mono);direction:ltr;text-align:left}
+  .qline .badge{font:600 9.5px var(--mono);padding:2px 6px;text-align:center;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+  .qline .badge.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .qline code{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qline code .kw{color:var(--blue)}
+  .win{position:absolute;left:72px;right:640px;top:56px;height:448px;z-index:2;background:var(--ink);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--slate-l);color:#fff;padding:16px 18px;display:flex;flex-direction:column;direction:ltr;text-align:left}
+  .win .whd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+  .win .whd b{font:600 15px 'Inter',var(--sans);letter-spacing:-.2px}
+  .win .whd span{font:500 10px var(--mono);color:var(--teal);letter-spacing:.06em;text-transform:uppercase}
+  .flow{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px;flex:1}
+  .stage{border:1px solid rgba(255,255,255,.16);background:#151821;padding:11px 14px;position:relative}
+  .stage.hi{border-color:var(--teal);background:rgba(72,239,207,.06)}
+  .stage .sk{font:600 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);display:flex;justify-content:space-between}
+  .stage h4{font:600 14px 'Inter',var(--sans);color:#fff;margin-top:4px}
+  .stage p{font-size:11.5px;line-height:1.42;color:#C5CBD6;margin-top:3px;font-family:'Inter',var(--sans)}
+  .apis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .apis code{font:500 10px var(--mono);background:#0E1016;border:1px solid rgba(255,255,255,.18);padding:3px 7px;color:#E6E9EF}
+  .apis code b{color:var(--pink-l);font-weight:600}
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dual .stage{padding:10px 12px}
+  .pts{position:absolute;left:72px;right:72px;top:528px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;z-index:2}
+  .pts div{border-top:1px solid var(--ink);padding-top:8px}
+  .pts b{display:block;font:700 13.5px var(--sans);color:var(--ink)}
+  .pts span{display:block;font-size:11.5px;line-height:1.42;color:var(--char);margin-top:2px}
+  .dxrow{position:absolute;left:72px;right:72px;top:630px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="Signals · מטריקות · PromQL ו-Grafana">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Signals · מטריקות · <b>Prometheus ו-PromQL</b></div>
+  <h1 class="in2">ה-SRE שלכם מדברים PromQL. <span class="b">עכשיו גם Kibana.</span></h1>
+  <p class="sub in3" data-d="3">Prometheus הוא הסטנדרט ו-PromQL היא השפה. Elastic מסירה כל חיכוך עם הרצת PromQL מובנית, קליטת remote_write ישירה ותאימות שקופה ל-Grafana.</p>
+</div>
+<div class="win in3" data-d="2">
+  <div class="whd"><b>Zero-Friction Prometheus &amp; Grafana Architecture</b><span>No plugins required</span></div>
+  <div class="flow">
+    <div class="stage">
+      <div class="sk"><span>01 · Ingest</span><span>Prometheus Native</span></div>
+      <h4>Point existing Prometheus scrapers &amp; OTel collectors at Elastic</h4>
+      <div class="apis"><code><b>POST</b> /_prometheus/api/v1/write</code><code>remote_write → Elasticsearch</code></div>
+    </div>
+    <div class="stage hi">
+      <div class="sk"><span>02 · Store &amp; Correlate</span><span>Elasticsearch TSDB</span></div>
+      <h4>Metrics land beside logs &amp; traces with Prometheus API endpoints built in</h4>
+      <div class="apis"><code><b>GET</b> /_prometheus/api/v1/query</code><code><b>GET</b> /_prometheus/api/v1/query_range</code><code><b>GET</b> /_prometheus/api/v1/series</code></div>
+    </div>
+    <div class="dual">
+      <div class="stage">
+        <div class="sk"><span>Option A · Kibana</span></div>
+        <h4>Native PromQL + AI</h4>
+        <p>Run rate, sum by, max_over_time in Discover, Dashboards, Alerts &amp; Agents.</p>
+      </div>
+      <div class="stage">
+        <div class="sk"><span>Option B · Keep Grafana</span></div>
+        <h4>Standard Prom Data Source</h4>
+        <p>Use Grafana’s built-in Prometheus connector (GET + API key). Zero plugins needed.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="stats" data-d="2">
+  <div class="st in3"><div class="v">80%</div><b>מהשאילתות הנפוצות</b><span>רצות ישירות ב-Kibana מתוך 100 הדשבורדים המובילים, ללא תוספים.</span></div>
+  <div class="st t in4"><div class="v">25×</div><b>ריצה מהירה יותר</b><span>אותן שאילתות PromQL בדיוק בזמן תגובה קצר בסדרי גודל.</span></div>
+  <div class="st p in5"><div class="v">2.5×</div><b>חיסכון באחסון</b><span>Downsampling חכם להיסטוגרמות ולקצבי מונים לאורך זמן.</span></div>
+</div>
+<div class="qcmp in4" data-d="2">
+  <div class="hd"><b>מריצים PromQL ישירות או מתרגמים ל-ES|QL בקליק</b><span>נתמך ב-AI Copilot</span></div>
+  <div class="qline"><span class="badge on">PromQL</span><code><span class="kw">sum by</span> (dc) (<span class="kw">rate</span>(request_count[5m]))</code></div>
+  <div class="qline"><span class="badge">ES|QL</span><code><span class="kw">TS</span> metrics-* | <span class="kw">STATS</span> sum(rate(request_count)) <span class="kw">BY</span> dc, TBUCKET(5m)</code></div>
+</div>
+<div class="pts" data-d="3">
+  <div class="in5"><b>אימוץ הדרגתי באפס חיכוך</b><span>משאירים את ה-Scrapers ואת דשבורדי ה-Grafana הקיימים ומאחדים את שכבת הדאטה מאחור.</span></div>
+  <div class="in5"><b>פונקציות עשירות מהקופסה</b><span><code>rate</code>, <code>irate</code>, <code>sum by</code>, היסטוגרמות ופונקציות חלון רצות טבעית.</span></div>
+  <div class="in5"><b>Downsampling מונחה</b><span>צמצום נפח אוטומטי של היסטוגרמות ומונים בין שכבות אחסון חמות וקרות.</span></div>
+  <div class="in5"><b>הקשר מלא לסוכני AI</b><span>הצמדת המטריקות ללוגים נותנת לסוכני ה-MCP ול-nightshift גם את ה״מה״ וגם את ה״למה״.</span></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">מסלול כניסה פרגמטי</span><p>אפשר להתחיל כבר היום בהפניית <code>remote_write</code> וחיבור Grafana ישירות ל-Elasticsearch כמקור Prometheus רגיל, ולהוסיף קורלציה וסוכנים בקצב שלכם.</p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">רוצים להיפרד מ-Grafana או מ-Datadog?</span><p>כשבוחרים לצמצם כלים, כלי ההסבה האוטומטי מתרגם דשבורדים וחוקי התראה ל-Kibana תוך פחות מיום.</p></div>
+</div>
+<script src="../js/eweb.js"></script>
+<script src="../js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 640, y: 10, w: 200, h: 190, seed: 41, blobs: 3, thr: .58}); })();
+</script>
+</body>
+</html>

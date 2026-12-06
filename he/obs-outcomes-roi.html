@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>תובנות בהקשר מלא ותוצאות מדידות</title>
+<link rel="stylesheet" href="../css/eweb-he.css">
+<style>
+  h1{font-size:44px;max-width:980px;line-height:1.08}
+  .sub{font-size:16px;line-height:1.46;max-width:860px;margin-top:8px}
+  .kpis{position:absolute;left:72px;right:72px;top:206px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;z-index:2}
+  .kpi{background:#fff;border:1px solid var(--ink);padding:15px 18px 13px;position:relative}
+  .kpi.hi{box-shadow:-8px 8px 0 var(--blue-l);border-color:var(--blue)}
+  .kpi .tag{display:flex;align-items:center;gap:8px;color:var(--grey)}
+  .kpi .num{font:600 54px/1 'Inter',var(--sans);letter-spacing:-2.2px;color:var(--blue);margin-top:8px;direction:ltr;display:inline-block}
+  .kpi.pink .num{color:var(--pink)}
+  .kpi.teal .num{color:var(--teal-d)}
+  .kpi h3{font:700 17.5px var(--sans);color:var(--ink);margin-top:8px}
+  .kpi p{font-size:13px;line-height:1.48;color:var(--char);margin-top:4px}
+  .bench{position:absolute;left:72px;right:72px;top:426px;background:var(--ink);color:#fff;padding:16px 22px;display:grid;grid-template-columns:230px repeat(4,1fr);gap:18px;align-items:center;z-index:2}
+  .bench .lead .ey{font:600 11px var(--sans);color:var(--teal)}
+  .bench .lead b{display:block;font:700 18px/1.25 var(--sans);margin-top:4px}
+  .bench .bitem{border-right:1px solid rgba(255,255,255,.16);padding-right:14px}
+  .bench .bv{font:600 30px/1 'Inter',var(--sans);letter-spacing:-1px;color:var(--teal);direction:ltr;display:inline-block}
+  .bench .bl{font-size:12px;line-height:1.4;color:#D0D5DF;margin-top:4px}
+  .arch{position:absolute;left:72px;right:72px;top:542px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px;z-index:2}
+  .abox{border:1px solid var(--line);background:var(--bg);padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .abox .k{font:700 12px var(--sans);color:var(--ink);white-space:nowrap}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}
+  .pills span{font:500 10.5px var(--mono);background:#fff;border:1px solid var(--line);padding:3px 8px;color:var(--char)}
+  .pills span.on{border-color:var(--blue);color:var(--blue)}
+  .dxrow{position:absolute;left:72px;right:72px;top:624px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="הפלטפורמה · אימפקט עסקי ותפעולי">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">פלטפורמת ה-Search AI · <b>ערך עסקי ומדדי ביצוע</b></div>
+  <h1 class="in2">תובנות בהקשר מלא, <span class="b">תוצאות מדידות.</span></h1>
+  <p class="sub in3" data-d="3">חיבור בין טלמטריה תפעולית לדאטה עסקי בזמן אמת הופך את ה-Observability ממרכז עלות לקיצור זמני התאוששות, האצת הפיתוח והגנה ישירה על ההכנסות.</p>
+</div>
+<div class="kpis" data-d="2">
+  <div class="kpi hi in3">
+    <div class="tag"><i class="sw" style="background:var(--blue)"></i>הגנה על הכנסות</div>
+    <div class="num">85%</div>
+    <h3>צמצום בפגיעה בהכנסות</h3>
+    <p>התראות ML פרואקטיביות, ניטור קצב שריפת SLO וקורלציה ל-KPIs עסקיים תופסים תקלות לפני שהלקוח בקצה מרגיש אותן.</p>
+  </div>
+  <div class="kpi teal in4">
+    <div class="tag"><i class="sw" style="background:var(--teal-d)"></i>קצב פיתוח</div>
+    <div class="num">75%</div>
+    <h3>שיפור בפרודוקטיביות מפתחים</h3>
+    <p>פלטפורמת Search AI אחת ללוגים, מטריקות, Traces ו-Profiling חוסכת קפיצה בין חמישה כלים בזמן תקלה או שחרור גרסה.</p>
+  </div>
+  <div class="kpi pink in5">
+    <div class="tag"><i class="sw" style="background:var(--pink)"></i>חוויית משתמש</div>
+    <div class="num">69%</div>
+    <h3>עלייה בשביעות רצון המשתמשים</h3>
+    <p>נראות מקצה לקצה, מ-RUM ו-Synthetics בדפדפן ועד לשאילתות ה-DB והקרנל, שומרת על זמני תגובה יציבים וצפויים.</p>
+  </div>
+</div>
+<div class="bench in4" data-d="2">
+  <div class="lead"><span class="ey">יתרון הנדסי מוכח</span><b>ביצועים שעוקפים כלי ניטור מסורתיים</b></div>
+  <div class="bitem"><div class="bv">30×</div><div class="bl">שאילתות מטריקות מהירות יותר מול Prometheus ו-Mimir</div></div>
+  <div class="bitem"><div class="bv">2.5×</div><div class="bl">חיסכון בנפח אחסון מטריקות מול Prometheus</div></div>
+  <div class="bitem"><div class="bv">65%</div><div class="bl">צמצום בנפח אחסון הלוגים עם מצב LogsDB</div></div>
+  <div class="bitem"><div class="bv">&lt;1 day</div><div class="bl">מעבר אוטומטי מ-Datadog או מ-Grafana</div></div>
+</div>
+<div class="arch in5" data-d="3">
+  <div class="abox"><span class="k">כל דאטה · מכל מקור</span><div class="pills"><span class="on">Business KPIs</span><span>Logs</span><span>Metrics</span><span>Traces</span><span>Profiling</span><span>Synthetics</span></div></div>
+  <div class="abox"><span class="k">פריסה בכל סביבה</span><div class="pills"><span class="on">Elastic Cloud</span><span class="on">Serverless</span><span>Hybrid</span><span>On-Prem / Air-Gapped</span></div></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">למה ההקשר העסקי משנה הכול</span><p>קפיצה בשגיאות של תהליך אצווה פנימי יכולה לחכות לבוקר; <b>אותו שיעור שגיאות ב-payment-api בשיא העומס</b> שווה אלפי דולרים בדקה. ב-Elastic מצליבים את שניהם בשאילתת ES|QL אחת.</p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">בלי נעילה לסביבת פריסה</span><p>אותה פלטפורמה בדיוק רצה בענן מנוהל, ב-Serverless, על גבי Kubernetes או בסביבת On-Prem מנותקת (Air-Gapped).</p></div>
+</div>
+<script src="../js/eweb.js"></script>
+<script src="../js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 0, y: 10, w: 440, h: 195, seed: 31, blobs: 4, thr: .58}); })();
+</script>
+</body>
+</html>

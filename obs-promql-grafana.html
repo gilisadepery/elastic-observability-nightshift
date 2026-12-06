@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Native PromQL &amp; Grafana Support</title>
+<link rel="stylesheet" href="css/eweb.css">
+<style>
+  h1{font-size:41px;max-width:550px;line-height:1.05}
+  .sub{font-size:15px;line-height:1.44;max-width:535px;margin-top:8px}
+  .stats{position:absolute;left:72px;top:266px;width:540px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;z-index:2}
+  .st{background:#fff;border:1px solid var(--line);padding:10px 13px}
+  .st .v{font:600 32px/1 var(--sans);letter-spacing:-1.2px;color:var(--blue)}
+  .st.t .v{color:var(--teal-d)}.st.p .v{color:var(--pink)}
+  .st b{display:block;font:600 12.5px var(--sans);color:var(--ink);margin-top:5px}
+  .st span{display:block;font-size:11px;line-height:1.36;color:var(--grey);margin-top:2px}
+  .qcmp{position:absolute;left:72px;top:394px;width:540px;border:1px solid var(--ink);background:#fff;padding:11px 14px;z-index:2}
+  .qcmp .hd{display:flex;justify-content:space-between;font:600 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--grey);margin-bottom:7px}
+  .qcmp .hd b{color:var(--ink)}
+  .qline{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font:500 10.2px var(--mono)}
+  .qline .badge{font:600 9.5px var(--mono);padding:2px 6px;text-align:center;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+  .qline .badge.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .qline code{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qline code .kw{color:var(--blue)}
+  /* right architecture & drop-in window */
+  .win{position:absolute;left:640px;right:72px;top:56px;height:448px;z-index:2;background:var(--ink);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--slate-l);color:#fff;padding:16px 18px;display:flex;flex-direction:column}
+  .win .whd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+  .win .whd b{font:600 15px var(--sans);letter-spacing:-.2px}
+  .win .whd span{font:500 10px var(--mono);color:var(--teal);letter-spacing:.06em;text-transform:uppercase}
+  .flow{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px;flex:1}
+  .stage{border:1px solid rgba(255,255,255,.16);background:#151821;padding:11px 14px;position:relative}
+  .stage.hi{border-color:var(--teal);background:rgba(72,239,207,.06)}
+  .stage .sk{font:600 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);display:flex;justify-content:space-between}
+  .stage h4{font:600 14.5px var(--sans);color:#fff;margin-top:4px}
+  .stage p{font-size:11.5px;line-height:1.42;color:#C5CBD6;margin-top:3px}
+  .apis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .apis code{font:500 10px var(--mono);background:#0E1016;border:1px solid rgba(255,255,255,.18);padding:3px 7px;color:#E6E9EF}
+  .apis code b{color:var(--pink-l);font-weight:600}
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dual .stage{padding:10px 12px}
+  .pts{position:absolute;left:72px;right:72px;top:528px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;z-index:2}
+  .pts div{border-top:1px solid var(--ink);padding-top:8px}
+  .pts b{display:block;font:600 13.5px var(--sans);letter-spacing:-.3px;color:var(--ink)}
+  .pts span{display:block;font-size:11.5px;line-height:1.4;color:var(--char);margin-top:2px}
+  .dxrow{position:absolute;left:72px;right:72px;top:630px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="Signals · Metrics · Native PromQL &amp; Grafana">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Signals · Metrics · <b>Prometheus &amp; PromQL</b></div>
+  <h1 class="in2">Your SREs speak PromQL. <span class="b">Now Kibana does too.</span></h1>
+  <p class="sub in3" data-d="3">Prometheus is the standard; PromQL is the language. Elastic removes all friction with native PromQL execution, remote-write ingest, and drop-in Grafana compatibility.</p>
+</div>
+<div class="stats" data-d="2">
+  <div class="st in3"><div class="v">80%</div><b>Top-100 queries</b><span>Executed natively in Kibana with zero plugins or adapters.</span></div>
+  <div class="st t in4"><div class="v">25×</div><b>Faster execution</b><span>Same PromQL queries at a fraction of Prometheus latency.</span></div>
+  <div class="st p in5"><div class="v">2.5×</div><b>Storage efficiency</b><span>Richer histogram &amp; counter-rate downsampling built in.</span></div>
+</div>
+<div class="qcmp in4" data-d="2">
+  <div class="hd"><b>Run PromQL directly — or translate to ES|QL in one click</b><span>AI Copilot assisted</span></div>
+  <div class="qline"><span class="badge on">PromQL</span><code><span class="kw">sum by</span> (dc) (<span class="kw">rate</span>(request_count[5m]))</code></div>
+  <div class="qline"><span class="badge">ES|QL</span><code><span class="kw">TS</span> metrics-* | <span class="kw">STATS</span> sum(rate(request_count)) <span class="kw">BY</span> dc, TBUCKET(5m)</code></div>
+</div>
+<div class="win in3" data-d="2">
+  <div class="whd"><b>Zero-Friction Prometheus &amp; Grafana Architecture</b><span>No plugins required</span></div>
+  <div class="flow">
+    <div class="stage">
+      <div class="sk"><span>01 · Ingest</span><span>Prometheus Native</span></div>
+      <h4>Point existing Prometheus scrapers &amp; OTel collectors at Elastic</h4>
+      <div class="apis"><code><b>POST</b> /_prometheus/api/v1/write</code><code>remote_write → Elasticsearch</code></div>
+    </div>
+    <div class="stage hi">
+      <div class="sk"><span>02 · Store &amp; Correlate</span><span>Elasticsearch TSDB</span></div>
+      <h4>Metrics land beside logs &amp; traces with Prometheus API endpoints built in</h4>
+      <div class="apis"><code><b>GET</b> /_prometheus/api/v1/query</code><code><b>GET</b> /_prometheus/api/v1/query_range</code><code><b>GET</b> /_prometheus/api/v1/series</code></div>
+    </div>
+    <div class="dual">
+      <div class="stage">
+        <div class="sk"><span>Option A · Kibana</span></div>
+        <h4>Native PromQL + AI</h4>
+        <p>Run rate, sum by, and max_over_time in Discover, Dashboards, Alerts &amp; Agents.</p>
+      </div>
+      <div class="stage">
+        <div class="sk"><span>Option B · Keep Grafana</span></div>
+        <h4>Standard Prom Data Source</h4>
+        <p>Use Grafana’s built-in Prometheus connector (GET + API key). Variables &amp; alerts work day one.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pts" data-d="3">
+  <div class="in5"><b>No rip-and-replace</b><span>Keep your Prometheus scrapers and Grafana dashboards while consolidating backend sprawl.</span></div>
+  <div class="in5"><b>Rich functions OOTB</b><span><code>rate</code>, <code>irate</code>, <code>sum by</code>, histograms, and over-time functions execute natively.</span></div>
+  <div class="in5"><b>Guided downsampling</b><span>Roll up histograms and counter rates automatically across hot, warm, and cold tiers.</span></div>
+  <div class="in5"><b>Context for AI agents</b><span>Metrics beside logs give MCP agents and nightshift both the <em>what</em> and the <em>why</em>.</span></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">Pragmatic adoption path</span><p>Start by pointing <code>remote_write</code> and existing Grafana dashboards at Elasticsearch today, then adopt Kibana correlation and AI agents at your own pace.</p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">Ready to leave Grafana / Datadog?</span><p>When teams want to retire extra tools, our automated converter migrates dashboards and alert rules in under a day.</p></div>
+</div>
+<script src="js/eweb.js"></script>
+<script src="js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 440, y: 10, w: 200, h: 190, seed: 41, blobs: 3, thr: .58}); })();
+</script>
+</body>
+</html>

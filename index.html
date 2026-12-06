@@ -834,28 +834,76 @@
 .nav-title {
   max-width: 360px;
 }
+.ov-presets {
+  flex-shrink: 0;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 0.7rem 2rem;
+  background: rgba(11, 15, 24, 0.65);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: 'Heebo', 'Inter', -apple-system, sans-serif;
+}
+.ov-presets-lbl {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: rgba(255, 255, 255, 0.38);
+  margin-right: 4px;
+}
+.ov-preset {
+  appearance: none; cursor: pointer;
+  font-family: 'Heebo', 'Inter', -apple-system, sans-serif;
+  font-size: 0.72rem; font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 6px; padding: 5px 11px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.ov-preset:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #fff;
+}
+.ov-preset.active {
+  background: rgba(11, 100, 221, 0.34);
+  border-color: #38BDF8;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+}
+.ov-active-count {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-size: 0.68rem; font-weight: 600;
+  color: #34D399;
+}
 </style>
 <script>
 window.FUCKSLIDES_EXPORT   = true;
-window.FUCKSLIDES_SLIDES   = ["obs-cover.html", "challenge.html", "00-portfolio.html", "signals-intro.html", "obs-logs.html", "doc-store.html", "obs-metrics.html", "obs-alerts.html", "obs-dashboard-history.html", "obs-traces.html", "obs-llm-tracing.html", "obs-esql-federation.html", "plain-english.html", "mcp-demo.html", "obs-agents-a2a.html", "nightshift-hero.html", "nightshift-intro.html", "ns-msg-investigate.html", "ns-msg-context.html", "ns-msg-unknowns.html", "ns-msg-anywhere.html", "ns-msg-plugplay.html", "nightshift-ai-economics.html", "nightshift-reveal.html", "obs-demo-flow.html", "obs-next-steps.html", "fy27-pillars.html", "one-platform.html", "logs-pitch.html", "ai-metrics.html", "kubernetes.html"];
-window.FUCKSLIDES_LABELS   = ["Cover", "The Challenge", "Portfolio", "Signals", "Logs · Why", "Logs · Foundation", "Metrics × Logs", "Alerts", "Dashboard History", "Traces · Where", "LLM Tracing · 9.6", "ES|QL Federation", "Plain English · MCP", "In Their Agent", "Agents · MCP · A2A", "NS Hero", "Elastic nightshift", "NS · Investigates", "NS · Context", "NS · Unknowns", "NS · Anywhere", "NS · Plug & Play", "AI Economics", "NS Reveal", "Demo Flow", "Next Steps", "3 Pillars (opt)", "One Platform (opt)", "Logs Efficiency (opt)", "Metrics × AI (opt)", "Kubernetes (opt)"];
+window.FUCKSLIDES_SLIDES   = ["obs-cover.html", "challenge.html", "00-portfolio.html", "obs-outcomes-roi.html", "signals-intro.html", "obs-infra-fleet.html", "obs-logs.html", "doc-store.html", "obs-metrics.html", "obs-promql-grafana.html", "obs-alerts.html", "obs-slo.html", "obs-dashboard-history.html", "obs-traces.html", "obs-profiling.html", "obs-llm-tracing.html", "obs-esql-federation.html", "obs-migration.html", "obs-agent-workflows.html", "plain-english.html", "mcp-demo.html", "obs-agents-a2a.html", "nightshift-hero.html", "nightshift-intro.html", "ns-msg-investigate.html", "ns-msg-context.html", "ns-msg-unknowns.html", "ns-msg-anywhere.html", "ns-msg-plugplay.html", "nightshift-ai-economics.html", "nightshift-reveal.html", "obs-demo-flow.html", "obs-next-steps.html", "fy27-pillars.html", "one-platform.html", "logs-pitch.html", "ai-metrics.html", "kubernetes.html"];
+window.FUCKSLIDES_LABELS   = ["Cover", "The Challenge", "Portfolio", "Outcomes & ROI", "Signals", "Infra & Fleet", "Logs · Why", "Logs · Foundation", "Metrics × Logs", "PromQL & Grafana", "Alerts", "SLO Management", "Dashboard History", "Traces · Where", "Universal Profiling", "LLM Tracing · 9.6", "ES|QL Federation", "Migrate <1 Day", "Agents 🤝 Workflows", "Plain English · MCP", "In Their Agent", "Agents · MCP · A2A", "NS Hero", "Elastic nightshift", "NS · Investigates", "NS · Context", "NS · Unknowns", "NS · Anywhere", "NS · Plug & Play", "AI Economics (opt)", "NS Reveal", "Demo Flow", "Next Steps", "3 Pillars (opt)", "One Platform (opt)", "Logs Efficiency (opt)", "Metrics × AI (opt)", "Kubernetes (opt)"];
 window.FUCKSLIDES_NAME     = "elastic-observability-nightshift";
 window.FUCKSLIDES_TITLE    = "Elastic Observability · nightshift";
 window.FUCKSLIDES_DISABLED = ["nightshift-ai-economics.html", "fy27-pillars.html", "one-platform.html", "logs-pitch.html", "ai-metrics.html", "kubernetes.html"];
+window.FUCKSLIDES_PRESETS  = {"default": ["obs-cover.html", "challenge.html", "00-portfolio.html", "obs-outcomes-roi.html", "signals-intro.html", "obs-infra-fleet.html", "obs-logs.html", "doc-store.html", "obs-metrics.html", "obs-promql-grafana.html", "obs-alerts.html", "obs-slo.html", "obs-dashboard-history.html", "obs-traces.html", "obs-profiling.html", "obs-llm-tracing.html", "obs-esql-federation.html", "obs-migration.html", "obs-agent-workflows.html", "plain-english.html", "mcp-demo.html", "obs-agents-a2a.html", "nightshift-hero.html", "nightshift-intro.html", "ns-msg-investigate.html", "ns-msg-context.html", "ns-msg-unknowns.html", "ns-msg-anywhere.html", "ns-msg-plugplay.html", "nightshift-reveal.html", "obs-demo-flow.html", "obs-next-steps.html"], "features": ["obs-cover.html", "challenge.html", "00-portfolio.html", "signals-intro.html", "obs-infra-fleet.html", "obs-logs.html", "doc-store.html", "obs-metrics.html", "obs-promql-grafana.html", "obs-alerts.html", "obs-slo.html", "obs-dashboard-history.html", "obs-traces.html", "obs-profiling.html", "obs-llm-tracing.html", "obs-esql-federation.html", "obs-migration.html", "obs-agent-workflows.html", "plain-english.html", "obs-demo-flow.html", "obs-next-steps.html"], "agents": ["obs-cover.html", "challenge.html", "00-portfolio.html", "signals-intro.html", "obs-logs.html", "obs-metrics.html", "obs-alerts.html", "obs-traces.html", "obs-llm-tracing.html", "obs-agent-workflows.html", "plain-english.html", "mcp-demo.html", "obs-agents-a2a.html", "nightshift-hero.html", "nightshift-intro.html", "ns-msg-investigate.html", "ns-msg-context.html", "ns-msg-unknowns.html", "ns-msg-anywhere.html", "ns-msg-plugplay.html", "nightshift-reveal.html", "obs-next-steps.html"], "roi": ["obs-cover.html", "challenge.html", "00-portfolio.html", "obs-outcomes-roi.html", "one-platform.html", "logs-pitch.html", "obs-promql-grafana.html", "obs-slo.html", "obs-migration.html", "obs-agent-workflows.html", "nightshift-intro.html", "nightshift-ai-economics.html", "nightshift-reveal.html", "obs-next-steps.html"], "all": ["obs-cover.html", "challenge.html", "00-portfolio.html", "obs-outcomes-roi.html", "signals-intro.html", "obs-infra-fleet.html", "obs-logs.html", "doc-store.html", "obs-metrics.html", "obs-promql-grafana.html", "obs-alerts.html", "obs-slo.html", "obs-dashboard-history.html", "obs-traces.html", "obs-profiling.html", "obs-llm-tracing.html", "obs-esql-federation.html", "obs-migration.html", "obs-agent-workflows.html", "plain-english.html", "mcp-demo.html", "obs-agents-a2a.html", "nightshift-hero.html", "nightshift-intro.html", "ns-msg-investigate.html", "ns-msg-context.html", "ns-msg-unknowns.html", "ns-msg-anywhere.html", "ns-msg-plugplay.html", "nightshift-ai-economics.html", "nightshift-reveal.html", "obs-demo-flow.html", "obs-next-steps.html", "fy27-pillars.html", "one-platform.html", "logs-pitch.html", "ai-metrics.html", "kubernetes.html"]};
 window.FUCKSLIDES_DENSITY  = {"default":3};
 window.FUCKSLIDES_NOTES    = {
   "obs-cover.html": "- Working session for engineering and SRE teams: a short architectural tour, then live in the product.\n- Core takeaway: you should not have to leave your editor or your agent to understand production. Elastic meets you where you work.\n- Three pillars we will cover: logs that answer why, alerts that find it first, and an AI SRE that takes the shift.",
   "challenge.html": "- Every developer in the room feels this: more services, more environments, and AI-generated code shipping faster than anyone can review.\n- Telemetry volume, incident count, and infrastructure cost all ride the same curve. Dashboards built for humans alone cannot keep up.\n- The answer is AI-driven observability built directly on the platform that holds all your data.",
   "00-portfolio.html": "- Quick grounding: Elastic is the Search AI Company. One platform, three built-in solutions.\n- The foundation is Elasticsearch: search and analytics engine, vector database, AI index, and ES|QL.\n- Observability is native to the platform: logs, metrics, and traces at scale, with an autonomous AI SRE built in.",
+  "obs-outcomes-roi.html": "- Tie observability directly to business and engineering outcomes: 85% less revenue disruption, 75% higher developer productivity, and 69% higher user satisfaction.\n- Engineering benchmarks: 30x faster metric queries vs Prometheus/Mimir, 2.5x metric storage savings, up to 65% smaller log footprint with LogsDB, and <1 day automated migration.\n- Runs identically on Elastic Cloud, Serverless, Hybrid, or fully air-gapped on-prem.",
   "signals-intro.html": "- Every observability signal on one platform: logs, metrics, traces, synthetics, and profiles.\n- Logs answer why, metrics answer what, traces answer where.\n- Correlation is the payoff: jump from a metric anomaly to its logs, and from a log line to the exact trace without switching tools.",
+  "obs-infra-fleet.html": "- Unified visibility across AWS, Azure, GCP, Kubernetes, and 3-tier VMs in one live inventory.\n- Over 500 turnkey integrations ship with prebuilt dashboards, pipelines, and alert rules.\n- Fleet manages thousands of Elastic Agents and EDOT OpenTelemetry collectors centrally with one-click policy updates and rolling upgrades.",
   "obs-logs.html": "- Start where developers start: free-text search in Discover. Every term indexed, ranked by relevance in milliseconds.\n- Beyond grep: log patterns collapse millions of lines into dozens of signatures, log rate analysis explains spikes in one click, and ML learns normal category rates.\n- Data tiering (hot to frozen object storage) keeps everything searchable without blowing up budget.",
   "doc-store.html": "- Why logs run on Elastic: unstructured, messy logs go in; every token is indexed; results come back ranked by relevance.\n- Schema-on-write or schema-on-read via ES|QL: structure is optional, speed and relevance are built in.",
   "obs-metrics.html": "- Metrics tell you what broke; logs tell you why. A spike on a chart is a question whose answer lives in the logs of that same service and minute.\n- Metrics live in Discover alongside logs with ES|QL TS commands, native PromQL support, Prometheus remote-write, and 500+ integrations.\n- One click takes you from the metric anomaly to the spiking log pattern and straight to trace.id.",
+  "obs-promql-grafana.html": "- Your SREs already speak PromQL, and now Kibana executes it natively (80% of top-100 dashboard queries, up to 25x faster).\n- Zero-friction architecture: point Prometheus remote_write straight at /_prometheus/api/v1/write.\n- Teams can either run PromQL & ES|QL in Kibana OR point existing Grafana dashboards directly at Elasticsearch as a standard Prometheus data source with zero plugins.",
   "obs-alerts.html": "- Static thresholds fail when traffic shifts: four noisy alerts, one real issue. ML anomaly detection learns per-service seasonality and flags real breaks.\n- Four rule types developers rely on: ES|QL query rules, log rate/threshold, ML anomaly + pattern change, and SLO burn rate.\n- Rich alert context routes straight to Slack, Workflows, or your AI agent via MCP.",
+  "obs-slo.html": "- Move from noisy symptom alerts to user-impact SLOs: define SLIs from APM latency, availability, infra metrics, or custom ES|QL business KPIs.\n- Multi-window burn-rate alerts warn you hours before the 30-day error budget is exhausted.\n- Embed live SLO widgets on executive dashboards and manage SLOs directly from Claude via MCP.",
   "obs-dashboard-history.html": "- Dashboards now carry built-in version history: side-by-side JSON diff and one-click restore.\n- Treat dashboards like code: safe to let teammates or AI assistants iterate on layouts knowing any change is reviewable and reversible.",
   "obs-traces.html": "- Logs answer why; traces answer where across distributed services.\n- Elastic Distributions of OpenTelemetry (EDOT) is 100% upstream OTel: zero-code auto-instrumentation for Java, Node, Python, and .NET, with K8s operator injection.\n- Unlocks full-fidelity attributes, service maps on day one, and automatic trace-to-log correlation.",
+  "obs-profiling.html": "- Traces show which service slowed down; Universal Profiling shows the exact line of code.\n- Always-on eBPF kernel profiler (<1% CPU overhead) requires zero code changes, SDKs, or debug symbols across JVM, Go, Python, Rust, Node, C/C++, and kernel syscalls.\n- Translates hot functions directly into annualized cloud dollar cost and CO2 footprint.",
   "obs-llm-tracing.html": "- Monitoring the AI applications you ship: every LLM call becomes a first-class span alongside database and HTTP calls in the same trace.\n- Tech preview in 9.6: dedicated GenAI span tab showing prompt, completion, model, provider, latency, and input/output token waterfalls via OTel GenAI semantic conventions.",
-  "obs-esql-federation.html": "- ES|QL data federation queries Parquet, CSV, and NDJSON directly in S3 in place, with automatic schema discovery and zero upfront ingestion.\n- Federated datasets work with the same FROM / WHERE / STATS syntax, dashboards, and MCP tools.\n-Archived data stops being dark; promote hot slices into Elasticsearch only when you need sub-second acceleration.",
+  "obs-esql-federation.html": "- ES|QL data federation queries Parquet, CSV, and NDJSON directly in S3 in place, with automatic schema discovery and zero upfront ingestion.\n- Federated datasets work with the same FROM / WHERE / STATS syntax, dashboards, and MCP tools.\n- Archived data stops being dark; promote hot slices into Elasticsearch only when you need sub-second acceleration.",
+  "obs-migration.html": "- Remove the #1 barrier to leaving Datadog or Grafana: rewriting 150+ dashboards by hand.\n- 3-step automated migration (<1 day): connect read-only API credentials, auto-convert dashboards/variables/PromQL/alerts to Kibana & ES|QL, and go live the same day at ~50% lower TCO.",
+  "obs-agent-workflows.html": "- Inside Kibana: the Agent is the brain, and the Workflow is the hands.\n- Start with the pre-loaded Observability Agent & AI Assistant (50% faster RCA across ops + business data), or build custom specialists with ES|QL and Knowledge Base tools.\n- Bidirectional power: expose Workflows as safe tools for Agents, and call Agents as reasoning steps inside event-driven Workflows.",
   "plain-english.html": "- The Elastic MCP server lets engineers ask production questions in plain English from Claude Desktop, Claude Code, Cursor, or VS Code.\n- Domain skills load automatically at handshake, returning structured visual cards rather than raw JSON dumps.",
   "mcp-demo.html": "- Meet engineers inside their existing agent instead of forcing another browser tab.\n- Walk through the live investigation flow: 6 observability skills loaded automatically, surfacing health, ML anomalies, and Kubernetes blast radius directly in chat.",
   "obs-agents-a2a.html": "- Three open integration doors: MCP from the developer's IDE, A2A between orchestrators and Elastic Agent Builder, and event-driven Workflows triggered by alerts.\n- Open-source skills cover log search, service health, SLO management, LLM observability, and automated OTel instrumentation.",
@@ -865,14 +913,14 @@ window.FUCKSLIDES_NOTES    = {
   "ns-msg-context.html": "- Investigation quality is bounded by context. Elastic nightshift draws on four compounding layers: full-fidelity telemetry, persistent incident memory, repository/commit awareness, and organizational runbooks.",
   "ns-msg-unknowns.html": "- Catches the unknown unknowns that static alert rules never anticipated: silent retry storms, slow memory leaks, runaway agent loops, and token spend spikes.",
   "ns-msg-anywhere.html": "- Runs wherever your data lives: Elastic Cloud, on-premises, or fully air-gapped environments.\n- Federated queries keep sensitive telemetry in place so data residency and compliance boundaries stay intact.",
-  "ns-msg-plugplay.html": "- Zero-friction adoption: plugs into your existing PagerDuty/Alertmanager triggers, Prometheus/CloudWatch/OTel data sources, and GitHub/Slack/Confluence knowledge on day one — no rip-and-replace migration required.",
+  "ns-msg-plugplay.html": "- Zero-friction adoption: plugs into your existing PagerDuty/Alertmanager triggers, Prometheus/CloudWatch/OTel data sources, and GitHub/Slack/Confluence knowledge on day one.",
   "nightshift-ai-economics.html": "- Token economics: why you cannot stream petabytes of raw logs into an LLM.\n- Raw telemetry stays in cost-efficient tiers queried via ES|QL; Knowledge Indicator extraction distills gigabytes into kilobytes of high-signal events for the model.",
   "nightshift-reveal.html": "- Wake up to a resolved incident report, not a 3:43 AM page.\n- Payment-service memory spike traced to Redis connection pool exhaustion, mitigated, and verified healthy in 4 minutes with a complete audit trail.",
   "obs-demo-flow.html": "- End-to-end live demo roadmap in five chapters: 01 Claude Desktop + MCP, 02 Logs & Patterns in Discover, 03 AI Dashboards & Version History, 04 OTel Distributed & LLM Tracing, 05 SLOs, Alerts & Automated Recovery.",
   "obs-next-steps.html": "- Focused sprint POC: pick 1-2 critical services, connect logs and smart alerts on day one, auto-instrument one service with EDOT, and wire MCP into your team's IDE.",
   "fy27-pillars.html": "- Three compounding pillars: Streams (open OTel/Prometheus ingestion pipeline), Signals (unified logs, metrics, traces, synthetics, profiling), and Elastic nightshift (autonomous AI SRE on top).",
-  "one-platform.html": "- Single platform, purpose-built storage engines under the hood: inverted document index for logs, columnar TSDB for metrics, and HNSW vector index for semantic incident/runbook recall — queried together in one ES|QL pipeline.",
-  "logs-pitch.html": "- LogsDB index mode: smart sorting groups similar records together while synthetic _source eliminates duplicate storage — delivering up to 65% storage savings and ~50% lower TCO.",
+  "one-platform.html": "- Single platform, purpose-built storage engines under the hood: inverted document index for logs, columnar TSDB for metrics, and HNSW vector index for semantic incident/runbook recall.",
+  "logs-pitch.html": "- LogsDB index mode: smart sorting groups similar records together while synthetic _source eliminates duplicate storage, delivering up to 65% storage savings and ~50% lower TCO.",
   "ai-metrics.html": "- AI workloads explode metric cardinality (counters per tool call, gauges for recursion depth, histograms per tool latency). Elastic's columnar store handles high-cardinality dimensions without per-series billing penalties.",
   "kubernetes.html": "- Turnkey Kubernetes observability: OOTB cluster/pod dashboards, prebuilt SLOs, zero-code EDOT operator auto-instrumentation, and dedicated K8s agent skills."
 };
@@ -1104,6 +1152,15 @@ window.FUCKSLIDES_REPO       = "";
       <span class="ov-hint">Drag to reorder · ↑↓←→ navigate · Enter to jump · G or Esc to close</span>
     </div>
   </div>
+  <div class="ov-presets" id="ov-presets">
+    <span class="ov-presets-lbl">Meeting Track:</span>
+    <button class="ov-preset" data-preset="default">Default · Story + Features (32)</button>
+    <button class="ov-preset" data-preset="features">Features &amp; Signals (21)</button>
+    <button class="ov-preset" data-preset="agents">Story &amp; AI Agents (22)</button>
+    <button class="ov-preset" data-preset="roi">Exec, ROI &amp; Migration (14)</button>
+    <button class="ov-preset" data-preset="all">All Slides (38)</button>
+    <span class="ov-active-count" id="ov-active-count"></span>
+  </div>
   <div class="ov-grid" id="ov-grid"></div>
 
   <div id="ov-shelf">
@@ -1181,7 +1238,26 @@ densityInit();
 
 let slides = loadOrder();
 let labels = slides.map(s => LABELS_DEFAULT[SLIDES_DEFAULT.indexOf(s)] || s.replace('.html', ''));
-let disabled = new Set(DISABLED_DEFAULT);
+const LS_DISABLED_KEY = 'fs-disabled-obs-nightshift-v2';
+const _toBase = s => s.replace(/^he\//, '');
+const _fromBase = b => (SLIDES_DEFAULT[0] || '').startsWith('he/') ? 'he/' + b : b;
+let disabled = (() => {
+  try {
+    const saved = JSON.parse(_ls.getItem(LS_DISABLED_KEY));
+    if (Array.isArray(saved)) {
+      const valid = new Set(SLIDES_DEFAULT.map(_toBase));
+      return new Set(saved.filter(b => valid.has(b)).map(_fromBase));
+    }
+  } catch (_) {}
+  return new Set(DISABLED_DEFAULT);
+})();
+function saveDisabled() {
+  _ls.setItem(LS_DISABLED_KEY, JSON.stringify([...disabled].map(_toBase)));
+}
+function isDefaultDisabled() {
+  if (disabled.size !== DISABLED_DEFAULT.length) return false;
+  return DISABLED_DEFAULT.every(s => disabled.has(s));
+}
 
 function loadOrder() {
   try {
@@ -1193,7 +1269,7 @@ function loadOrder() {
 }
 
 function saveOrder() { _ls.setItem(LS_KEY, JSON.stringify(slides)); }
-function isDefaultOrder() { return slides.every((s, i) => s === SLIDES_DEFAULT[i]); }
+function isDefaultOrder() { return slides.every((s, i) => s === SLIDES_DEFAULT[i]) && isDefaultDisabled(); }
 
 const slideWrapper  = document.getElementById('slide-wrapper');
 const frame         = document.getElementById('slide-frame');
@@ -1233,16 +1309,57 @@ function saveToConfig() {
   }, 400);
 }
 
+function syncDisabledUI() {
+  if (thumbsBuilt) {
+    ovGrid.querySelectorAll('.ov-thumb').forEach(el => {
+      el.classList.toggle('disabled', disabled.has(el.dataset.slide));
+    });
+  }
+  if (fsBuilt) {
+    fsTrack.querySelectorAll('.fs-thumb').forEach((el, i) => {
+      el.style.display = disabled.has(slides[i]) ? 'none' : '';
+    });
+  }
+  const active = slides.filter(s => !disabled.has(s));
+  if (active.length > 0 && disabled.has(slides[idx])) {
+    const firstActiveIdx = slides.findIndex(s => !disabled.has(s));
+    if (firstActiveIdx >= 0) go(firstActiveIdx);
+  } else {
+    const activeIdx = active.indexOf(slides[idx]);
+    if (activeIdx >= 0) {
+      counter.textContent = (activeIdx + 1) + ' / ' + active.length;
+      btnPrev.disabled = activeIdx <= 0;
+      btnNext.disabled = activeIdx >= active.length - 1;
+    }
+  }
+  btnReset.classList.toggle('visible', !isDefaultOrder());
+  const cntEl = document.getElementById('ov-active-count');
+  if (cntEl) cntEl.textContent = active.length + ' / ' + slides.length + ' active';
+  const presetsMap = window.FUCKSLIDES_PRESETS || {};
+  const activeBases = new Set(active.map(_toBase));
+  document.querySelectorAll('.ov-preset').forEach(btn => {
+    const pset = presetsMap[btn.dataset.preset];
+    const match = Array.isArray(pset) && pset.length === activeBases.size && pset.every(b => activeBases.has(b));
+    btn.classList.toggle('active', match);
+  });
+}
+function applyPreset(key) {
+  const presetsMap = window.FUCKSLIDES_PRESETS || {};
+  const keep = new Set(presetsMap[key] || []);
+  if (!keep.size) return;
+  disabled = new Set(SLIDES_DEFAULT.filter(s => !keep.has(_toBase(s))));
+  saveDisabled();
+  syncDisabledUI();
+  saveToast.textContent = '✓ Track applied · ' + keep.size + ' slides active';
+  saveToast.classList.add('show');
+  clearTimeout(saveToastTimer);
+  saveToastTimer = setTimeout(() => saveToast.classList.remove('show'), 1900);
+}
 function toggleDisabled(slide, thumb) {
   if (disabled.has(slide)) { disabled.delete(slide); thumb.classList.remove('disabled'); }
   else { disabled.add(slide); thumb.classList.add('disabled'); }
-  const active = slides.filter(s => !disabled.has(s));
-  const activeIdx = active.indexOf(slides[idx]);
-  if (activeIdx >= 0) {
-    counter.textContent = (activeIdx + 1) + ' / ' + active.length;
-    btnPrev.disabled = activeIdx <= 0;
-    btnNext.disabled = activeIdx >= active.length - 1;
-  }
+  saveDisabled();
+  syncDisabledUI();
   saveToConfig();
 }
 const overview  = document.getElementById('overview');
@@ -1481,7 +1598,7 @@ function setOvFocus(i) {
 
 function openOverview() {
   if (fsOpen) closeFilmstrip();
-  ovOpen = true; buildThumbs(); buildShelf();
+  ovOpen = true; buildThumbs(); buildShelf(); syncDisabledUI();
   overview.style.display = 'flex';
   btnOv.classList.add('active');
   btnReset.classList.toggle('visible', !isDefaultOrder());
@@ -1723,12 +1840,16 @@ function addSlideFromShelf(shelfEl, targetEl, insertAfter) {
   saveToConfig();
 }
 
+document.querySelectorAll('.ov-preset').forEach(btn => {
+  btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); applyPreset(btn.dataset.preset); });
+});
+syncDisabledUI();
 // ── Reset ─────────────────────────────────────────────────────────────────────
 btnReset.addEventListener('click', () => {
   const currentSlide = slides[idx];
   slides = [...SLIDES_DEFAULT]; labels = [...LABELS_DEFAULT];
   slides.forEach(s => { const t = ovGrid.querySelector(`[data-slide="${s}"]`); if (t) ovGrid.appendChild(t); });
-  refreshThumbCounters(); _ls.removeItem(LS_KEY);
+  disabled = new Set(DISABLED_DEFAULT); _ls.removeItem(LS_DISABLED_KEY); refreshThumbCounters(); _ls.removeItem(LS_KEY); syncDisabledUI();
   idx = slides.indexOf(currentSlide); go(idx); updateThumbHighlight();
 });
 

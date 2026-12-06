@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Agent Builder ו-Workflows בתוך Kibana</title>
+<link rel="stylesheet" href="../css/eweb-he.css">
+<style>
+  h1{font-size:42px;max-width:980px;line-height:1.08}
+  .sub{font-size:16px;line-height:1.45;max-width:860px;margin-top:8px}
+  /* right stack: Agent Builder + Bidirectional Bridge */
+  .right-col{position:absolute;right:72px;top:212px;width:520px;display:flex;flex-direction:column;gap:12px;z-index:2}
+  .acard{background:#fff;border:1px solid var(--ink);padding:14px 16px}
+  .acard .hd{display:flex;justify-content:space-between;align-items:center}
+  .acard .tag{display:flex;align-items:center;gap:8px}
+  .acard .kpi-pill{font:600 10.5px var(--mono);background:var(--blue-l);color:var(--blue);padding:2px 8px;direction:ltr}
+  .acard h3{font:700 17px var(--sans);color:var(--ink);margin-top:6px}
+  .acard p{font-size:12.5px;line-height:1.45;color:var(--char);margin-top:3px}
+  .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;direction:ltr;justify-content:flex-end}
+  .tools span{font:500 10px var(--mono);background:var(--bg);border:1px solid var(--line);padding:3px 7px;color:var(--ink)}
+  .tools span b{color:var(--blue)}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dbox{border:1px solid var(--line);background:#fff;padding:12px 14px}
+  .dbox.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+  .dbox .dk{font:700 11px var(--sans);color:var(--pink)}
+  .dbox.ink .dk{color:var(--teal)}
+  .dbox h4{font:700 14.5px var(--sans);margin-top:4px;color:var(--ink)}
+  .dbox.ink h4{color:#fff}
+  .dbox p{font-size:11.5px;line-height:1.44;color:var(--char);margin-top:3px}
+  .dbox.ink p{color:#D0D5DF}
+  /* left dark Kibana Workflow + Agent canvas (LTR) */
+  .canvas{position:absolute;left:72px;right:624px;top:212px;height:376px;z-index:2;background:var(--ink);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--slate-l);color:#fff;padding:15px 18px;display:flex;flex-direction:column;direction:ltr;text-align:left}
+  .chd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:9px}
+  .chd b{font:600 14px 'Inter',var(--sans)}
+  .chd span{font:500 10px var(--mono);color:var(--teal);letter-spacing:.05em;text-transform:uppercase}
+  .nodes{display:flex;flex-direction:column;gap:8px;margin-top:11px;flex:1}
+  .node{background:#151821;border:1px solid rgba(255,255,255,.14);padding:8px 12px;display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;position:relative}
+  .node.agent{border-color:var(--pink);background:rgba(240,78,152,.1)}
+  .node.act{border-color:var(--teal);background:rgba(72,239,207,.07)}
+  .ntype{font:600 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;text-align:center;background:#0E1016;border:1px solid rgba(255,255,255,.18);color:#C5CBD6}
+  .node.agent .ntype{border-color:var(--pink);color:var(--pink-l)}
+  .node.act .ntype{border-color:var(--teal);color:var(--teal)}
+  .ntxt b{display:block;font:600 12.5px 'Inter',var(--sans);color:#fff}
+  .ntxt span{display:block;font:400 10.5px var(--mono);color:#98A2B3;margin-top:1px}
+  .nstat{font:600 9.5px var(--mono);color:var(--teal)}
+  .cfoot{margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;font:400 10px var(--mono);color:#98A2B3}
+  .cfoot b{color:#fff}
+  .dxrow{position:absolute;left:72px;right:72px;top:612px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="Agentic · Agent Builder ו-Workflows בתוך Kibana">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Agentic · בתוך Kibana · <b>Agent Builder ו-Workflows</b></div>
+  <h1 class="in2">ה-Agent הוא המוח. <span class="b">ה-Workflow הוא הידיים.</span></h1>
+  <p class="sub in3" data-d="3">לא צריך לבחור בין אוטומציה דטרמיניסטית להבנה אדפטיבית של AI: שניהם מובנים יחד בתוך Elastic, על אותו דאטה ואותן הרשאות.</p>
+</div>
+<div class="canvas in3" data-d="2">
+  <div class="chd"><b>Kibana Workflow · slo-burn-triage-and-remediate</b><span>Built-in · No external glue</span></div>
+  <div class="nodes">
+    <div class="node">
+      <span class="ntype">Trigger</span>
+      <div class="ntxt"><b>SLO Burn Alert · payment-api</b><span>Error budget burn &gt; 10× on checkout-eu</span></div>
+      <span class="nstat">00.1s</span>
+    </div>
+    <div class="node">
+      <span class="ntype">ES|QL Step</span>
+      <div class="ntxt"><b>Gather correlated context</b><span>Query spiking log patterns, APM p99 &amp; last deploy diff</span></div>
+      <span class="nstat">00.8s</span>
+    </div>
+    <div class="node agent">
+      <span class="ntype">AI Agent</span>
+      <div class="ntxt"><b>Observability Agent · Root-Cause Reasoning</b><span>Matches runbook #RB-42 · Redis pool limit in v2.14.0 (96% conf)</span></div>
+      <span class="nstat">03.4s</span>
+    </div>
+    <div class="node act">
+      <span class="ntype">Action</span>
+      <div class="ntxt"><b>Execute governed remediation + notify</b><span>Trigger K8s rollback PR, open Jira, post RCA card to #sre-oncall</span></div>
+      <span class="nstat">Done ✓</span>
+    </div>
+  </div>
+  <div class="cfoot"><span>Triggers: Alerts · Schedules · On-demand · Agent call</span><b>Zero external integration tax</b></div>
+</div>
+<div class="right-col" data-d="2">
+  <div class="acard in3">
+    <div class="hd"><div class="tag"><i class="sw" style="background:var(--blue)"></i>Observability Agent Builder ו-AI Assistant</div><span class="kpi-pill">50% faster RCA</span></div>
+    <h3>סוכן ניטור מובנה מהקופסה, או סוכנים מותאמים לצוות</h3>
+    <p>מתחילים עם ה-Observability Agent המובנה מעל דאטה תפעולי ועסקי, או בונים סוכנים ייעודיים שמצוידים בכלים מדויקים:</p>
+    <div class="tools"><span><b>ES|QL</b> structured queries</span><span><b>Index Search</b> runbooks &amp; tickets</span><span><b>Workflows</b> safe actions</span><span><b>MCP</b> external tools</span></div>
+  </div>
+  <div class="duo in4">
+    <div class="dbox">
+      <div class="dk">01 · Workflows בתור כלים ל-Agent</div>
+      <h4>הסוכן מבצע פעולות אמינות</h4>
+      <p>חושפים כל Workflow ככלי: בשיחה ב-Kibana הסוכן מפעיל Playbooks בדוקים ומבוקרים במקום לאלתר פקודות.</p>
+    </div>
+    <div class="dbox ink">
+      <div class="dk">02 · Agents בתור שלבים ב-Workflow</div>
+      <h4>האוטומציה מקבלת יכולת ניתוח</h4>
+      <p>התראה או תזמון מפעילים Workflow, שקורא לשלב Agent כדי לנתח שורש תקלה ולהמליץ לפני ביצוע הפעולה הבאה.</p>
+    </div>
+  </div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">בתוך Kibana וגם מחוצה לה</span><p>בונים סוכנים ו-Workflows ישירות ב-Kibana, ובשקפים הבאים נראה איך אותן יכולות בדיוק נחשפות גם ל-<b>Claude, ל-Cursor או לאורקסטרטור שלכם</b> דרך MCP ו-A2A.</p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">בקרה ואבטחה ארגונית מובנית</span><p>כל שאילתת ES|QL וכל פעולה ב-Workflow כפופות להרשאות ה-RBAC של המשתמש ב-Elasticsearch ומשאירות תיעוד מלא.</p></div>
+</div>
+<script src="../js/eweb.js"></script>
+<script src="../js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 10, y: 10, w: 430, h: 190, seed: 67, blobs: 4, thr: .58}); })();
+</script>
+</body>
+</html>
