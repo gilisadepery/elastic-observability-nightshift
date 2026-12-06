@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Live: the flow</title>
+<link rel="stylesheet" href="css/eweb.css">
+<style>
+  h1{font-size:54px;letter-spacing:-2px;max-width:640px}
+  .sub{font-size:16.5px;max-width:600px}
+  .steps{position:absolute;left:72px;right:72px;top:272px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;z-index:2}
+  .st{border:1px solid var(--line);background:#fff;padding:14px 14px 12px;min-height:270px;position:relative}
+  .st .n{font:500 36px/1 var(--sans);letter-spacing:-1.5px;color:var(--c)}
+  .st h3{font:600 17px var(--sans);letter-spacing:-.4px;margin:10px 0 4px}
+  .st .w{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+  .st ul{list-style:none;border-top:1px solid var(--line);padding-top:8px}
+  .st li{font:400 12px/1.42 var(--sans);color:var(--char);padding:3px 0 3px 12px;position:relative}
+  .st li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:1px;background:var(--ink)}
+  .st.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+  .st.ink h3{color:#fff}.st.ink li{color:#C5CBD6}.st.ink li::before{background:var(--teal)}.st.ink ul{border-color:rgba(255,255,255,.18)}.st.ink .w{color:#98A2B3}
+  .you{position:absolute;left:72px;right:72px;top:566px;z-index:2;border:1.5px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--blue);padding:12px 18px;display:flex;align-items:center;gap:16px}
+  .you .ask{font:700 11px var(--mono);letter-spacing:.08em;color:#fff;background:var(--blue);padding:5px 9px}
+  .you .txt{font:500 19px var(--sans);letter-spacing:-.4px;color:var(--ink)}
+  .you .txt b{color:var(--blue)}
+  .dxrow{position:absolute;left:72px;right:72px;top:640px;z-index:2}
+</style>
+</head>
+<body data-foot="Live · The flow">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Live · <b>The flow</b></div>
+  <h1 class="in2">One incident, end to end. <span class="b">Then you drive.</span></h1>
+  <p class="sub in3" data-d="3">From the first question to the dashboard and the alert. Starting where developers start: in Claude.</p>
+</div>
+<div class="steps" data-d="2">
+  <div class="st ink in3" style="--c:var(--teal)"><div class="n">01</div><h3>From Claude</h3><div class="w">MCP</div><ul><li>Ship a feature flag, with approval</li><li>Health summary: cart degraded</li><li>Who depends on cart</li><li>The RCA case, already written</li></ul></div>
+  <div class="st in3" style="--c:var(--pink);animation-delay:.3s"><div class="n">02</div><h3>Logs</h3><div class="w">Discover · ES|QL</div><ul><li>Free-text search first</li><li>Log patterns: what is new</li><li>ES|QL: onset per minute</li><li>From the latency spike to the logs</li></ul></div>
+  <div class="st in4" style="--c:var(--blue)"><div class="n">03</div><h3>Dashboards</h3><div class="w">Build with AI</div><ul><li>Describe the dashboard, get it built</li><li>Export it to Kibana</li><li>Version history, diff, restore</li></ul></div>
+  <div class="st in4" style="--c:var(--teal-d);animation-delay:.3s"><div class="n">04</div><h3>Traces</h3><div class="w">APM</div><ul><li>Service map: cart at the center</li><li>One failing operation, its exception</li><li>Trace → logs in one click</li><li>The agent’s own LLM spans</li></ul></div>
+  <div class="st in5" style="--c:var(--orange)"><div class="n">05</div><h3>Alerts &amp; fix</h3><div class="w">Close the loop</div><ul><li>SLO burn rate, synthetics</li><li>A rule from the ES|QL query</li><li>Fix it from Claude, watch recovery</li></ul></div>
+</div>
+<div class="you in5" data-d="2"><span class="ask">THEN</span><span class="txt">Open floor. <b>Bring a real question from a recent incident</b> and we answer it live.</span></div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">Ground rules</span><p>Interrupt at any point. If a step is not interesting, we skip it. If you want to see something not on this list, we try it.</p></div>
+</div>
+<script src="js/eweb.js"></script>
+<script src="js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 760, y: 10, w: 520, h: 250, seed: 19, blobs: 4, thr: .58}); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>ES|QL data federation</title>
+<link rel="stylesheet" href="css/eweb.css">
+<style>
+  h1{font-size:50px;letter-spacing:-1.8px;max-width:640px}
+  .sub{font-size:16.5px;max-width:600px}
+  #scene{left:690px;top:40px;width:520px;height:260px}
+  .code{position:absolute;left:72px;top:300px;width:560px;z-index:2;background:var(--ink);color:#fff;padding:18px 20px;font:500 14px/1.6 var(--mono);box-shadow:10px 10px 0 var(--teal)}
+  .code .c{color:#98A2B3}.code .k{color:var(--teal)}.code .s{color:#F58FC0}
+  .code .bar{display:flex;align-items:center;justify-content:space-between;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#98A2B3;margin-bottom:10px}
+  .pts{position:absolute;left:680px;right:72px;top:300px;z-index:2;border-top:1px solid var(--ink)}
+  .pt{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .pt i{display:block;width:10px;height:10px;margin-top:6px}
+  .pt b{display:block;font:600 15px var(--sans);letter-spacing:-.3px;color:var(--ink)}
+  .pt span{display:block;font-size:12.5px;line-height:1.42;color:var(--char);margin-top:2px}
+  .chips{position:absolute;left:72px;top:586px;display:flex;gap:8px;z-index:2}
+  .dxrow{position:absolute;left:72px;right:72px;top:634px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="ES|QL · Data federation">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Platform · <b>ES|QL</b> · Data federation</div>
+  <h1 class="in2">Query data in S3 <span class="b">in place.</span></h1>
+  <p class="sub in3" data-d="3">Parquet, CSV, NDJSON sitting in a bucket? Query it with the same ES|QL you use for indices. Nothing is copied, nothing is mapped up front.</p>
+</div>
+<svg id="scene" class="iso" viewBox="0 0 520 260"></svg>
+<div class="code in4" data-d="2">
+  <div class="bar"><span>ES|QL · dataset = files in S3</span><span>no ingestion</span></div>
+  <span class="k">FROM</span> archived_gateway_logs_s3<br>
+  <span class="c">| -- schema discovered from the files</span><br>
+  <span class="k">| WHERE</span> status_code <span class="k">&gt;=</span> 500 <span class="k">AND</span> service.name == <span class="s">"gateway"</span><br>
+  <span class="k">| STATS</span> errors = COUNT(*) <span class="k">BY</span> BUCKET(@timestamp, 1 hour)<br>
+  <span class="k">| SORT</span> errors <span class="k">DESC</span><br>
+  <span class="k">| LIMIT</span> 10
+</div>
+<div class="pts in4" data-d="2">
+  <div class="pt"><i class="sw" style="background:var(--blue)"></i><div><b>No ingestion, no second engine</b><span>Data stays in your bucket. No Athena, Spark or Trino to run, no catalog to maintain.</span></div></div>
+  <div class="pt"><i class="sw" style="background:var(--teal-d)"></i><div><b>One language for all your data</b><span>A dataset behaves like an index: FROM, WHERE, STATS, EVAL, in the same query as live indices.</span></div></div>
+  <div class="pt"><i class="sw" style="background:var(--pink)"></i><div><b>Progressive acceleration</b><span>Start by querying raw files. Promote the datasets that need speed into Elasticsearch. Same syntax on both tiers.</span></div></div>
+  <div class="pt"><i class="sw" style="background:var(--orange)"></i><div><b>Data source + datasets</b><span>One connection object, many datasets. Rotate credentials in one place.</span></div></div>
+</div>
+<div class="chips in5" data-d="3"><span class="chip on">Parquet</span><span class="chip on">CSV · TSV</span><span class="chip on">NDJSON</span><span class="chip">Amazon S3 first</span><span class="chip">GCS · Azure planned</span><span class="chip" style="border-color:var(--pink);color:var(--pink)">Experimental · Enterprise</span></div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">Where this fits for you</span><p>Cold logs you archive to S3 for cost or compliance stop being dark. <b>The same ES|QL from a dashboard, Discover, or Claude via MCP reaches them.</b></p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">Limits to say out loud</span><p>Experimental, not for production yet. LOOKUP JOIN against a dataset and the TS command are not supported; scoring works differently.</p></div>
+</div>
+<script src="js/eweb.js"></script>
+<script src="js/fuckslides.js"></script>
+<script>
+(function(){
+  EW.dots({x: 680, y: 10, w: 540, h: 270, seed: 41, blobs: 4, thr: .5});
+  const sc = EW.iso(document.getElementById('scene'), {ox: 250, oy: 120, s: .62});
+  sc.rect({x: -20, y: -20, w: 360, d: 150, delay: .05});
+  // S3 bucket of files on the left
+  sc.box({x: 0, y: 20, w: 90, d: 90, h: 14, c: 'slate', stroke: false, delay: .2, drop: 60});
+  [0,1,2].forEach(i => sc.box({x: 10 + i * 26, y: 30, w: 18, d: 70, h: 40 + i * 10, z: 14, c: 'white', delay: .4 + i * .08, drop: 60}));
+  // ES|QL engine in the middle
+  sc.box({x: 130, y: 30, w: 70, d: 70, h: 56, c: 'blue', delay: .7, drop: 80});
+  // Kibana / client on the right
+  sc.box({x: 240, y: 20, w: 90, d: 90, h: 14, c: 'slate', stroke: false, delay: .9, drop: 60});
+  sc.box({x: 262, y: 40, w: 46, d: 50, h: 44, z: 14, c: 'teal', delay: 1.05, drop: 60, float: 3});
+  sc.label({at: [0, 110, 30], side: 'l', len: 26, title: 'S3 bucket', sub: 'Parquet · CSV · NDJSON', delay: 1.2});
+  sc.label({at: [200, 65, 50], side: 'r', len: 18, title: 'ES|QL', sub: 'Reads files in place', delay: 1.3});
+  sc.label({at: [308, 90, 50], side: 'r', len: 22, title: 'Kibana · MCP', sub: 'Same query, same UI', delay: 1.45});
+  sc.run();
+})();
+</script>
+</body>
+</html>

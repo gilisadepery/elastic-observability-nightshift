@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Logs answer the why</title>
+<link rel="stylesheet" href="css/eweb.css">
+<style>
+  h1{font-size:50px;letter-spacing:-1.8px;max-width:560px}
+  .sub{font-size:16.5px;max-width:520px}
+  /* search mock */
+  .win{position:absolute;left:620px;right:72px;top:64px;height:330px;z-index:2;background:#fff;border:1px solid var(--ink);box-shadow:10px 10px 0 var(--slate-l);display:flex;flex-direction:column;overflow:hidden}
+  .bar{height:30px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--bg);font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--grey)}
+  .tl{display:flex;gap:5px}.tl i{width:9px;height:9px;border-radius:50%;border:1px solid var(--ink);display:block}
+  .q{margin:12px 14px 0;border:1.5px solid var(--ink);display:flex;align-items:center;gap:10px;padding:7px 10px;font:500 13px var(--mono);color:var(--ink)}
+  .q .k{font:700 9.5px var(--mono);letter-spacing:.08em;color:#fff;background:var(--blue);padding:3px 6px}
+  .q .cur{display:inline-block;width:2px;height:14px;background:var(--blue);animation:bl 1s steps(1) infinite;vertical-align:-2px}
+  @keyframes bl{50%{opacity:0}}
+  .hist{margin:10px 14px 0;height:46px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid var(--line);padding-bottom:4px}
+  .hist i{flex:1;background:var(--slate-l);display:block}
+  .hist i.hot{background:var(--pink)}
+  .rows{padding:6px 14px 0;font:400 10.5px/1.5 var(--mono);color:var(--char)}
+  .row{display:grid;grid-template-columns:88px 46px 1fr;gap:10px;padding:4px 0;border-bottom:1px solid var(--bg);white-space:nowrap;overflow:hidden}
+  .row .t{color:var(--grey)}
+  .row .lv{font-weight:600}
+  .row .lv.e{color:var(--pink)}.row .lv.w{color:var(--orange)}.row .lv.i{color:var(--grey-l)}
+  .row mark{background:#FFF1B8;color:var(--ink);padding:0 2px}
+  .pat{position:absolute;right:14px;bottom:12px;border:1px solid var(--ink);background:#fff;padding:8px 10px;font:500 10px var(--mono);color:var(--ink);box-shadow:4px 4px 0 var(--teal)}
+  .pat b{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:4px}
+  .pat span{display:block;line-height:1.55}
+  .pat span i{display:inline-block;width:38px;height:6px;background:var(--pink);vertical-align:middle;margin-right:6px}
+  .pat span.n i{width:12px;background:var(--slate)}
+  /* legacy vs at scale */
+  .cmp{position:absolute;left:72px;right:72px;top:418px;display:grid;grid-template-columns:1fr 1fr;gap:18px;z-index:2}
+  .c{border:1px solid var(--line);background:#fff;padding:14px 16px 12px}
+  .c.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+  .c .tag{display:flex;align-items:center;gap:8px}.c.ink .tag{color:#fff}
+  .c h3{font:600 19px var(--sans);letter-spacing:-.4px;margin:6px 0 4px}
+  .c p{font-size:12.5px;line-height:1.45;color:var(--grey)}.c.ink p{color:#C5CBD6}
+  .c ul{list-style:none;margin-top:8px;border-top:1px solid var(--line);padding-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .c.ink ul{border-color:rgba(255,255,255,.18)}
+  .c li{font:400 12px/1.4 var(--sans);color:var(--char);padding:3px 0 3px 12px;position:relative}
+  .c.ink li{color:#E6E9EF}
+  .c li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:1px;background:var(--ink)}
+  .c.ink li::before{background:var(--teal)}
+  .c li b{font-weight:600;color:var(--ink)}.c.ink li b{color:#fff}
+  .dxrow{position:absolute;left:72px;right:72px;top:636px;z-index:2}
+</style>
+</head>
+<body data-foot="Signals · Logs">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Signals · <b>Logs</b></div>
+  <h1 class="in2">Logs answer <span class="b">the why.</span></h1>
+  <p class="sub in3" data-d="3">Information-dense and crucial for root cause. Start from free text, like you do today. End with an answer, not a tail -f.</p>
+</div>
+<div class="win in3" data-d="2">
+  <div class="bar"><span class="tl"><i></i><i></i><i></i></span>Discover · logs-* · last 1h</div>
+  <div class="q"><span class="k">KQL</span>"connection reset" and service.name:gateway<span class="cur"></span></div>
+  <div class="hist"><i style="height:30%"></i><i style="height:34%"></i><i style="height:28%"></i><i style="height:31%"></i><i style="height:36%"></i><i style="height:30%"></i><i style="height:33%"></i><i style="height:29%"></i><i class="hot" style="height:92%"></i><i class="hot" style="height:100%"></i><i class="hot" style="height:84%"></i><i style="height:41%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:28%"></i><i style="height:31%"></i></div>
+  <div class="rows">
+    <div class="row"><span class="t">10:42:07.118</span><span class="lv e">ERROR</span><span>gateway · upstream <mark>connection reset</mark> by peer (policy-api:8443) req=7f3a…</span></div>
+    <div class="row"><span class="t">10:42:07.120</span><span class="lv e">ERROR</span><span>gateway · upstream <mark>connection reset</mark> by peer (policy-api:8443) req=7f3b…</span></div>
+    <div class="row"><span class="t">10:42:06.904</span><span class="lv w">WARN</span><span>policy-api · pool exhausted, waiting 250ms (active=200 max=200)</span></div>
+    <div class="row"><span class="t">10:42:06.511</span><span class="lv i">INFO</span><span>policy-api · deploy policy-api:2.14.0 rollout complete (3/3)</span></div>
+    <div class="row"><span class="t">10:42:05.990</span><span class="lv e">ERROR</span><span>gateway · upstream <mark>connection reset</mark> by peer (policy-api:8443) req=7f29…</span></div>
+  </div>
+  <div class="pat"><b>Log patterns · last 1h</b><span><i></i>upstream connection reset … <b style="display:inline;color:var(--pink)">new</b></span><span class="n"><i></i>pool exhausted, waiting …</span><span class="n"><i></i>rollout complete …</span></div>
+</div>
+<div class="cmp" data-d="2">
+  <div class="c in4"><div class="tag"><i class="sw" style="background:var(--slate)"></i>Logs as a debugging tool</div><h3>Grep for clues after the page</h3><p>Search for <i>error</i>, scroll, guess which line matters, repeat on the next host.</p>
+    <ul data-d="3"><li>Retention decided by the bill</li><li>Structure only if someone parsed it</li><li>Every team keeps its own copy</li><li>Patterns found by eye</li></ul></div>
+  <div class="c ink in5"><div class="tag"><i class="sw" style="background:var(--teal)"></i>Logs as a proactive signal</div><h3>Every term indexed. Answers in milliseconds.</h3><p>Full-text search on everything you keep, ranked by relevance, then pivot to structure with ES|QL.</p>
+    <ul data-d="3"><li><b>Log patterns</b> group millions of lines into dozens</li><li><b>Log rate analysis</b> explains a spike in one click</li><li><b>Anomaly detection</b> on rate and pattern change</li><li><b>Data tiering</b> keeps all the data you need</li></ul></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">For developers</span><p>The search-first workflow you already use on open source, plus the parts that were missing: <b>patterns, rate analysis and ML</b> without configuring anything.</p></div>
+</div>
+<script src="js/eweb.js"></script>
+<script src="js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 560, y: 10, w: 160, h: 380, seed: 14, blobs: 3, thr: .62}); })();
+</script>
+</body>
+</html>

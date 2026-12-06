@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>ניטור LLM בתוך APM</title>
+<link rel="stylesheet" href="../css/eweb-he.css">
+<style>
+  /* span details mock on left */
+  .span{position:absolute;left:72px;top:56px;width:540px;height:566px;z-index:2;background:var(--ink);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--slate-l);color:#fff;padding:16px 18px;overflow:hidden;font-family:'Inter',var(--sans);direction:ltr;text-align:left}
+  .span .hd{display:flex;align-items:center;gap:14px}
+  .span .hd b{font:600 17px 'Inter',var(--sans);letter-spacing:-.3px}
+  .span .hd a{font:500 10.5px var(--mono);color:var(--teal);letter-spacing:.04em}
+  .fields{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+  .fields .l{font:500 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#98A2B3}
+  .fields .v{font:500 12px 'Inter',var(--sans);margin-top:3px;color:#fff}
+  .fields .v.lnk{color:var(--teal)}
+  .meta{font:400 10.5px var(--mono);color:#98A2B3;margin-top:10px;display:flex;gap:8px;align-items:center}
+  .meta .pill{border:1px solid rgba(255,255,255,.25);padding:1px 6px;color:#fff}
+  .tabs{display:flex;gap:18px;margin-top:14px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .tabs span{font:500 12px 'Inter',var(--sans);color:#98A2B3;padding:6px 0}
+  .tabs span.on{color:var(--teal);border-bottom:2px solid var(--teal)}
+  .sec{font:600 11px 'Inter',var(--sans);margin-top:12px;color:#fff}
+  .sec::before{content:'⌄ ';color:#98A2B3}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .chips span{font:500 10px var(--mono);border:1px solid rgba(255,255,255,.3);padding:3px 7px;color:#fff}
+  .chips span b{color:var(--teal);font-weight:600}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;margin-top:7px;font:400 10.5px var(--mono)}
+  .kv .k{color:#98A2B3}.kv .v{color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conv{margin-top:8px;display:grid;grid-template-columns:22px 1fr;gap:8px 10px;align-items:start}
+  .conv i{display:flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font:600 9px var(--mono);font-style:normal;color:#fff}
+  .conv i.u{background:var(--blue)}.conv i.a{background:var(--teal-d)}
+  .conv .msg{font:400 11.5px 'Inter',var(--sans);color:#fff;padding-top:3px}
+  .conv pre{margin:0;background:#101218;border:1px solid rgba(255,255,255,.1);padding:8px 10px;font:400 10px/1.5 var(--mono);color:#C5CBD6;white-space:pre;overflow:hidden}
+  .conv pre .k{color:var(--pink-l)}.conv pre .s{color:var(--teal)}
+  .tok{position:absolute;right:18px;bottom:16px;display:flex;gap:8px}
+  .tok div{border:1px solid rgba(255,255,255,.25);padding:6px 9px;min-width:72px}
+  .tok .l{font:500 9px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#98A2B3}
+  .tok .v{font:500 18px 'Inter',var(--sans);letter-spacing:-.6px;color:var(--teal);margin-top:2px}
+  /* right Hebrew column */
+  .right{position:absolute;left:660px;right:72px;top:56px;z-index:2}
+  .badges{display:flex;gap:8px;margin-bottom:12px}
+  .chip.pv{border-color:var(--blue);background:var(--blue);color:#fff;direction:ltr}
+  .chip.std{border-color:var(--teal-d);color:var(--teal-d)}
+  h1{font-size:48px;margin-top:6px}
+  .sub{font-size:17px;max-width:540px;margin-top:12px}
+  .pts{margin-top:20px;border-top:1px solid var(--ink)}
+  .pt{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .pt i{display:block;width:10px;height:10px;margin-top:6px}
+  .pt b{display:block;font:600 15.5px var(--sans);color:var(--ink)}
+  .pt span{display:block;font-size:12.5px;line-height:1.45;color:var(--char);margin-top:2px}
+  .gotcha{margin-top:14px;border:1px dashed var(--ink);padding:9px 13px;font-size:12px;line-height:1.45;color:var(--char)}
+  .gotcha b{font:600 11px var(--sans);color:var(--pink);display:block;margin-bottom:3px}
+  .dxrow{position:absolute;left:660px;right:72px;top:600px;z-index:2}
+</style>
+</head>
+<body data-foot="APM · LLM Tracing · Tech Preview">
+<div class="span in2" data-d="2">
+  <div class="hd"><b>Span details</b><a>↗ Open in Discover</a></div>
+  <div class="fields">
+    <div><div class="l">Name</div><div class="v">chat gpt-5.6</div></div>
+    <div><div class="l">Service</div><div class="v lnk">🐍 policy-assistant</div></div>
+    <div><div class="l">Transaction</div><div class="v lnk">POST /api/chat</div></div>
+  </div>
+  <div class="meta">15 minutes ago · 2,867 ms <span class="pill">genai</span><span class="pill">openai</span></div>
+  <div class="tabs"><span>Metadata</span><span class="on">GenAI</span></div>
+  <div class="sec">Summary</div>
+  <div class="chips"><span>Operation: <b>chat</b></span><span>Model: <b>gpt-5.6</b></span><span>Provider: <b>openai</b></span><span>Input tokens: <b>12</b></span><span>Output tokens: <b>99</b></span></div>
+  <div class="sec">Details</div>
+  <div class="kv"><span class="k">Response model</span><span class="v">gpt-5.6-sol</span><span class="k">Response ID</span><span class="v">chatcmpl-E4NWZ5cJb80vztFljq8qxdFeNKh00</span></div>
+  <div class="sec">Conversation</div>
+  <div class="conv">
+    <i class="u">U</i><div class="msg">Summarise the policy changes in the last release</div>
+    <i class="a">A</i><pre><span class="k">Release 2.14.0</span> changes three policies:
+1. <span class="s">egress-default</span>: deny-all now applies to new namespaces
+2. <span class="s">tls-min</span>: minimum version raised to 1.3
+3. <span class="s">admin-session</span>: idle timeout 30m → 15m
+
+Rollout: 3/3 clusters, no failed nodes.</pre>
+  </div>
+  <div class="tok"><div><div class="l">Input</div><div class="v">12</div></div><div><div class="l">Output</div><div class="v">99</div></div><div><div class="l">Latency</div><div class="v">2.9s</div></div></div>
+</div>
+<div class="right">
+  <div class="eyebrow in1" data-d="3">Signals · Traces · <b>GenAI</b></div>
+  <div class="badges in1"><span class="chip pv">Tech preview · 9.6</span><span class="chip std">תקן OTel פתוח</span></div>
+  <h1 class="in2">ניטור קריאות LLM <span class="b">בתוך APM.</span></h1>
+  <p class="sub in3" data-d="3">לראות בדיוק מה עשתה כל קריאת LLM באותו Trace לצד שאר שירותי האפליקציה. לא כלי AI נפרד: אותו תרשים מפל מוכר.</p>
+  <div class="pts in4" data-d="2">
+    <div class="pt"><i class="sw" style="background:var(--blue)"></i><div><b>לשונית GenAI ייעודית על כל Span</b><span>ה-Prompt והתשובה כטקסט מלא וניתן להעתקה, לצד מודל, ספק, סוג פעולה וטוקנים נכנסים ויוצאים.</span></div></div>
+    <div class="pt"><i class="sw" style="background:var(--pink)"></i><div><b>טוקנים לכל Span בתוך ה-Waterfall</b><span>מעקב אחר צריכת טוקנים לכל סוכן ולכל שלב דרך OpenTelemetry: עלות ושהייה על אותו ציר זמן לצד קריאות ה-DB.</span></div></div>
+    <div class="pt"><i class="sw" style="background:var(--teal-d)"></i><div><b>תקן פתוח ללא SDK קנייני</b><span>מבוסס על OTel GenAI Semantic Conventions: תשתית אחידה לניטור סוכנים מורכבים ולא רק קריאות בודדות.</span></div></div>
+  </div>
+  <div class="gotcha in5" data-d="3"><b>חשוב לדעת</b>הצגת שיחה מלאה דורשת אינסטרומנטציה בתקן GenAI semconv מגרסה v1.37.0 ומעלה; גרסאות ישנות יותר יציגו מטא-דאטה בלבד.</div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">ניטור ה-AI שאתם מפתחים</span><p>כל קריאת LLM בשירותים שלכם מנוטרת כמו כל תלות אחרת: ומיומנות ה-<b>llm-observability</b> מביאה את אותה תצוגה ישירות ל-Claude.</p></div>
+</div>
+<script src="../js/eweb.js"></script>
+<script src="../js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 640, y: 440, w: 640, h: 220, seed: 33, blobs: 3, thr: .62}); })();
+</script>
+</body>
+</html>

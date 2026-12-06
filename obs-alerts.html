@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Alerts that find it first</title>
+<link rel="stylesheet" href="css/eweb.css">
+<style>
+  h1{font-size:50px;letter-spacing:-1.8px;max-width:600px}
+  .sub{font-size:16.5px;max-width:560px}
+  .cmp{position:absolute;left:72px;top:276px;width:560px;display:grid;grid-template-columns:1fr 1fr;gap:14px;z-index:2}
+  .c{border:1px solid var(--line);background:#fff;padding:12px 14px 10px;min-height:250px}
+  .c.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+  .c .tag{display:flex;align-items:center;gap:8px}.c.ink .tag{color:#fff}
+  .c h3{font:600 17px var(--sans);letter-spacing:-.4px;margin:8px 0 4px}
+  .c p{font-size:12px;line-height:1.45;color:var(--grey)}.c.ink p{color:#C5CBD6}
+  .c svg{width:100%;height:70px;margin-top:8px;overflow:visible}
+  .c .cap{font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-top:4px}
+  .c.ink .cap{color:#98A2B3}
+  /* alert card mock */
+  .card{position:absolute;left:672px;right:72px;top:276px;z-index:2;background:#fff;border:1px solid var(--ink);box-shadow:10px 10px 0 var(--blue-l);padding:16px 18px}
+  .card .hd{display:flex;align-items:center;justify-content:space-between}
+  .card .nm{font:600 15px var(--mono);color:var(--ink)}
+  .sev{font:600 10px var(--mono);letter-spacing:.08em;padding:3px 9px;color:#fff;background:var(--pink)}
+  .card .ent{font-size:14px;font-weight:500;color:var(--ink);margin-top:8px}
+  .card .meta{font:400 11px var(--mono);color:var(--grey);margin-top:3px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .stats .l{font:500 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+  .stats .v{font:500 24px var(--sans);letter-spacing:-1px;color:var(--blue);margin-top:3px}
+  .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .acts .chip{font-size:10px}
+  .kinds{position:absolute;left:72px;right:72px;top:548px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;z-index:2}
+  .k{border-top:1px solid var(--ink);padding-top:8px}
+  .k b{display:block;font:600 14px var(--sans);letter-spacing:-.3px;color:var(--ink)}
+  .k span{display:block;font-size:11.5px;line-height:1.4;color:var(--char);margin-top:2px}
+  .dxrow{position:absolute;left:72px;right:72px;top:640px;z-index:2}
+</style>
+</head>
+<body data-foot="Signals · Alerts">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Signals · <b>Alerts</b></div>
+  <h1 class="in2">Alerts that <span class="b">find it first.</span></h1>
+  <p class="sub in3" data-d="3">Thresholds chase scale and user behaviour and lose. Built-in ML learns what normal looks like and only wakes you for a true anomaly.</p>
+</div>
+<div class="cmp" data-d="2">
+  <div class="c in3"><div class="tag"><i class="sw" style="background:var(--slate)"></i>Static thresholds</div><h3>Alert fatigue, late response</h3><p>A line that is wrong at 3 am and wrong again on Black Friday.</p>
+    <svg viewBox="0 0 240 70"><path d="M0,44 C20,40 30,52 50,46 S90,30 110,38 S150,56 170,34 S210,20 240,30" fill="none" stroke="#98A2B3" stroke-width="1.6"/><line x1="0" y1="30" x2="240" y2="30" stroke="#F04E98" stroke-width="1" stroke-dasharray="3 3"/><g fill="#F04E98"><circle cx="172" cy="33" r="3"/><circle cx="196" cy="24" r="3"/><circle cx="222" cy="26" r="3"/><circle cx="238" cy="30" r="3"/></g></svg>
+    <div class="cap">4 alerts · 1 real</div></div>
+  <div class="c ink in4"><div class="tag"><i class="sw" style="background:var(--teal)"></i>ML anomaly detection</div><h3>Learns the pattern, flags the break</h3><p>Zero configuration. Learns seasonality per service and only alerts on real deviation.</p>
+    <svg viewBox="0 0 240 70"><path d="M0,48 C20,34 30,54 50,40 S90,56 110,34 S150,58 170,36 S210,50 240,38" fill="none" stroke="#48EFCF" stroke-width="1.6"/><path d="M0,38 C20,26 30,44 50,30 S90,46 110,24 S150,48 170,26 S210,40 240,28 L240,50 C210,62 190,56 170,48 S150,70 110,46 S90,66 50,52 S20,64 0,58 Z" fill="rgba(72,239,207,.14)"/><circle cx="208" cy="14" r="4" fill="#F04E98"/><path d="M196,40 C200,30 204,16 208,14" fill="none" stroke="#F04E98" stroke-width="1.6"/></svg>
+    <div class="cap">1 alert · 1 real · severity 94</div></div>
+</div>
+<div class="card in4" data-d="2">
+  <div class="hd"><div class="nm">log-rate-spike · gateway</div><div class="sev">CRITICAL</div></div>
+  <div class="ent">Error log rate 14× above typical after deploy policy-api:2.14.0</div>
+  <div class="meta">rule: ES|QL · FROM logs-* | WHERE log.level == "error" | STATS c = COUNT(*) BY service.name, BUCKET(@timestamp, 5 min)</div>
+  <div class="stats"><div><div class="l">Actual</div><div class="v">2,310/5m</div></div><div><div class="l">Typical</div><div class="v">164/5m</div></div><div><div class="l">Top pattern</div><div class="v" style="font-size:13px;letter-spacing:0;font-family:var(--mono);margin-top:8px">connection reset…</div></div></div>
+  <div class="acts"><span class="chip on">Slack #gateway-oncall</span><span class="chip on">Open in Discover</span><span class="chip on">Run workflow: investigate</span><span class="chip">Ask the agent</span></div>
+</div>
+<div class="kinds" data-d="3">
+  <div class="k in5"><b>ES|QL rules</b><span>Any query you wrote in Discover becomes a rule in one click.</span></div>
+  <div class="k in5"><b>Log threshold &amp; rate</b><span>Count, ratio or rate of matching log lines, per group.</span></div>
+  <div class="k in5"><b>Anomaly &amp; pattern change</b><span>ML jobs on log rate, categories, latency and error rate.</span></div>
+  <div class="k in5"><b>SLO burn rate</b><span>Define the objective, alert on the error budget, not the symptom.</span></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">Where it fires</span><p>Slack, email, PagerDuty, Jira, webhooks, or <b>a workflow that investigates before a human looks</b>. Alerts can also be created from Claude via MCP.</p></div>
+</div>
+<script src="js/eweb.js"></script>
+<script src="js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 760, y: 10, w: 520, h: 250, seed: 23, blobs: 4, thr: .58}); })();
+</script>
+</body>
+</html>

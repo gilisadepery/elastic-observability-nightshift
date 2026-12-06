@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-density="1">
+<head>
+<meta charset="UTF-8">
+<title>Signals: כל חוויות ה-Observability</title>
+<link rel="stylesheet" href="../css/eweb-he.css">
+<style>
+  h1{font-size:74px;margin-top:16px}
+  .sub{max-width:560px;font-size:18px}
+  #scene{left:40px;top:20px;width:560px;height:250px;direction:ltr;transform-origin:0% 0%}
+  .sigs{position:absolute;left:72px;right:72px;top:268px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;z-index:2}
+  .sig{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);padding:12px 14px 10px}
+  .sig .tag{display:flex;align-items:center;gap:8px}
+  .sig .tag .sw{background:var(--c)}
+  .sig h3{font:600 19px 'Inter',var(--sans);margin:6px 0 3px}
+  .sig p{font-size:12.5px;line-height:1.4;color:var(--grey);min-height:36px}
+  .sig ul{list-style:none;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+  .sig li{font:400 11.5px/1.38 var(--sans);color:var(--char);padding:3px 12px 3px 0;position:relative}
+  .sig li::before{content:'';position:absolute;right:0;top:9px;width:5px;height:1px;background:var(--ink)}
+  .bot{position:absolute;left:72px;right:72px;top:490px;display:grid;grid-template-columns:1fr 1fr;gap:14px;z-index:2}
+  .pan{border:1px solid var(--ink);background:#fff;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+  .pan h4{font:600 15px var(--sans);margin:5px 0 3px}
+  .pan p{font-size:12px;line-height:1.4;color:var(--grey)}
+  .nums{display:flex;gap:14px}
+  .nums div{text-align:right}
+  .nums b{display:block;font:600 26px/1 'Inter',var(--sans);letter-spacing:-1px;color:var(--blue);direction:ltr}
+  .nums span{display:block;font:500 10.5px/1.3 var(--sans);color:var(--grey);margin-top:5px}
+  .pan.alt{border-color:var(--line);background:var(--bg)}
+  .pan.alt .nums b{color:var(--ink)}
+  #scene,.ew-dots,.sigs,.bot,h1{transition:transform .7s cubic-bezier(.2,.7,.2,1),top .6s cubic-bezier(.2,.7,.2,1),font-size .6s}
+  .dxrow{position:absolute;left:72px;right:72px;top:606px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+  html[data-density="1"] #scene{transform:translate(340px,190px) scale(1.7)}
+  html[data-density="1"] .ew-dots{transform:translate(340px,150px)}
+  html[data-density="2"] #scene{transform:translate(40px,20px) scale(1.3)}
+  html[data-density="2"] .ew-dots{transform:translate(40px,30px)}
+  html[data-density="2"] .sigs{top:370px}
+  html[data-density="4"] h1,html[data-density="5"] h1{font-size:58px}
+  html[data-density="4"] .sigs,html[data-density="5"] .sigs{top:242px}
+  html[data-density="4"] #scene,html[data-density="5"] #scene{transform:translate(0,-6px) scale(.86)}
+  html[data-density="4"] .ew-dots,html[data-density="5"] .ew-dots{transform:translate(0,-14px)}
+  html[data-density="4"] .sig p,html[data-density="5"] .sig p{min-height:0}
+  html[data-density="4"] .bot,html[data-density="5"] .bot{top:448px}
+  html[data-density="2"] .sig p{min-height:0}
+</style>
+</head>
+<body data-foot="02 · נדבך · Signals">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">02 · נדבך · <b>Signals</b></div>
+  <h1 class="in2" data-d="2">סיגנלים<span class="b">.</span></h1>
+  <p class="sub in3" data-d="3">כל חוויות ה-Observability על פלטפורמה אחת: Logs, Metrics, Traces, Synthetics ו-Profiles.</p>
+</div>
+<svg id="scene" class="iso" viewBox="0 0 600 290"></svg>
+<div class="sigs" data-d="2">
+  <div class="sig in3" style="--c:var(--pink)"><div class="tag"><i class="sw"></i>01</div><h3>Logs</h3><p>חיפוש, מבנה ואנליטיקה על כל לוג בכל סקייל.</p><ul data-d="3"><li>LogsDB · עד 65% חיסכון באחסון</li><li>ES|QL לשאילתות אד-הוק מהירות</li><li>זיהוי תבניות וקלסטרינג אוטומטי</li></ul></div>
+  <div class="sig in3" style="--c:var(--blue);animation-delay:.38s"><div class="tag"><i class="sw"></i>02</div><h3>Metrics</h3><p>תאימות טבעית ל-Prometheus ואחסון עמודי מהיר.</p><ul data-d="3"><li>תמיכה מובנית ב-PromQL</li><li>מהיר פי 30 מ-Prometheus</li><li>Kubernetes וענן מוכנים מהקופסה</li></ul></div>
+  <div class="sig in3" style="--c:var(--teal-d);animation-delay:.46s"><div class="tag"><i class="sw"></i>03</div><h3>Traces</h3><p>מעקב מבוזר ומיפוי תלויות בין שירותים.</p><ul data-d="3"><li>קליטת OTel תקנית ומלאה</li><li>מפת שירותים וטופולוגיה חיה</li><li>קורלציה ישירה מ-Trace ללוגים</li></ul></div>
+  <div class="sig in3" style="--c:var(--orange);animation-delay:.54s"><div class="tag"><i class="sw"></i>04</div><h3>Synthetics</h3><p>ניטור יזום של זמינות וחוויית משתמש.</p><ul data-d="3"><li>בדיקות דפדפן ו-API אוטומטיות</li><li>מעקב SLA והתראות חכמות</li><li>נקודות בדיקה גלובליות</li></ul></div>
+  <div class="sig in3" style="--c:var(--yellow);animation-delay:.62s"><div class="tag"><i class="sw"></i>05</div><h3>Profiles</h3><p>פרופיילינג רציף ל-CPU, זיכרון וצווארי בקבוק.</p><ul data-d="3"><li>פעיל תמיד עם תקורה אפסית</li><li>Flamegraphs בהקשר מלא</li><li>מקושר ישירות ל-Traces וללוגים</li></ul></div>
+</div>
+<div class="bot" data-d="3">
+  <div class="pan in5"><div><div class="tag">יעילות מנוע הנתונים</div><h4>האחסון היעיל ביותר ללוגים ולמטריקות</h4><p>מצב LogsDB ואחסון מטריקות עמודי חותכים עלויות בחדות בלי להתפשר על מהירות התחקור.</p></div>
+    <div class="nums"><div><b>65%</b><span>צמצום בנפח<br>אחסון לוגים</span></div><div><b>30×</b><span>מהיר יותר<br>מול Prometheus</span></div><div><b>~40%</b><span>קיצור זמן<br>שאילתה</span></div></div></div>
+  <div class="pan alt in6"><div><div class="tag">מיקוד · מטריקות</div><h4>היעד הטבעי למעבר מ-Prometheus</h4><p>תמיכה טבעית ב-PromQL, ב-Remote Write ובאינטגרציות Kubernetes הופכת את המעבר לחלק ומהיר.</p></div>
+    <div class="nums"><div><b>PromQL</b><span>תמיכה<br>מלאה</span></div><div><b>OTel</b><span>קליטה<br>תקנית</span></div><div><b>k8s</b><span>מוכן<br>מהקופסה</span></div></div></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">למה פלטפורמה אחת</span><p>Traces, Synthetics ו-Profiles רצים על אותה תשתית כמו הלוגים והמטריקות: <b>שפת שאילתות אחת, חשבון אחד</b> וחיסכון אמיתי ב-TCO.</p></div>
+  <div class="dx" data-d="5"><span class="dxk">מה זה נותן בשטח</span><p>כל סיגנל מקושר במקום אחד: קופצים מ-Trace ללוגים שלו, ומשירות איטי לפרופייל שורת הקוד — <b>בלי להחליף כלי</b>.</p></div>
+</div>
+<script src="../js/eweb.js"></script>
+<script src="../js/fuckslides.js"></script>
+<script>
+(function(){
+  EW.dots({x: 20, y: 10, w: 600, h: 250, seed: 9, blobs: 5, thr: .45});
+  const sc = EW.iso(document.getElementById('scene'), {ox: 250, oy: 150, s: .6});
+  sc.rect({x: -24, y: -24, w: 368, d: 128, delay: .05});
+  sc.box({x: 0, y: 0, w: 320, d: 80, h: 26, c: 'white', delay: .1, drop: 90, order: -1000});
+  const cols = ['pink', 'blue', 'teal', 'orange', 'yellow'], hs = [96, 140, 112, 74, 88];
+  cols.forEach((c, i) => sc.box({x: 14 + i * 62, y: 14, w: 44, d: 52, h: hs[i], z: 26, c, delay: .4 + i * .09, drop: 110, float: i === 1 ? 3 : 0, phase: i}));
+  sc.label({at: [320, 40, 13], side: 'r', len: 34, title: 'פלטפורמה אחת', sub: 'חמישה סיגנלים', delay: 1.2});
+  sc.run();
+})();
+</script>
+</body>
+</html>

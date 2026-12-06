@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>דמו חי: מהלך ההדגמה</title>
+<link rel="stylesheet" href="../css/eweb.css">
+<link rel="stylesheet" href="../css/eweb-he.css">
+<style>
+  h1{font-size:52px;letter-spacing:-1.4px;max-width:660px}
+  .sub{font-size:16.5px;max-width:600px}
+  .steps{position:absolute;left:72px;right:72px;top:272px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;z-index:2}
+  .st{border:1px solid var(--line);background:#fff;padding:14px 14px 12px;min-height:270px;position:relative}
+  .st .n{font:500 36px/1 var(--sans);letter-spacing:-1.5px;color:var(--c);direction:ltr;text-align:right}
+  .st h3{font:600 17px var(--sans);letter-spacing:-.2px;margin:10px 0 4px}
+  .st .w{font:500 10.5px var(--mono);letter-spacing:.06em;color:var(--grey);margin-bottom:8px;direction:ltr;text-align:right}
+  .st ul{list-style:none;border-top:1px solid var(--line);padding-top:8px}
+  .st li{font:400 12.5px/1.45 var(--sans);color:var(--char);padding:3px 12px 3px 0;position:relative}
+  .st li::before{content:'';position:absolute;right:0;top:10px;width:5px;height:1px;background:var(--ink)}
+  .st.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+  .st.ink h3{color:#fff}.st.ink li{color:#C5CBD6}.st.ink li::before{background:var(--teal)}.st.ink ul{border-color:rgba(255,255,255,.18)}.st.ink .w{color:#98A2B3}
+  .you{position:absolute;left:72px;right:72px;top:566px;z-index:2;border:1.5px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--blue);padding:12px 18px;display:flex;align-items:center;gap:16px}
+  .you .ask{font:700 12px var(--sans);color:#fff;background:var(--blue);padding:5px 11px;white-space:nowrap}
+  .you .txt{font:500 19px var(--sans);letter-spacing:-.2px;color:var(--ink)}
+  .you .txt b{color:var(--blue)}
+  .dxrow{position:absolute;left:72px;right:72px;top:640px;z-index:2}
+</style>
+</head>
+<body data-foot="דמו חי · מהלך ההדגמה">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">דמו חי · <b>מהלך ההדגמה</b></div>
+  <h1 class="in2">תקלה אחת, מקצה לקצה. <span class="b">ואז המושכות אצלכם.</span></h1>
+  <p class="sub in3" data-d="3">מהשאלה הראשונה ועד הדשבורד וההתראה. מתחילים בדיוק איפה שהמפתחים עובדים: בתוך Claude.</p>
+</div>
+<div class="steps" data-d="2">
+  <div class="st ink in3" style="--c:var(--teal)"><div class="n">01</div><h3>מתוך Claude</h3><div class="w">MCP</div><ul><li>שינוי Feature Flag עם אישור מבוקר</li><li>סיכום בריאות: שירות <span dir="ltr">cart</span> מואט</li><li>מי תלוי בשירות <span dir="ltr">cart</span></li><li>תיק ה-RCA שכבר נכתב אוטומטית</li></ul></div>
+  <div class="st in3" style="--c:var(--pink);animation-delay:.3s"><div class="n">02</div><h3>לוגים</h3><div class="w">Discover · ES|QL</div><ul><li>חיפוש טקסט חופשי תחילה</li><li>תבניות לוגים: מה חדש וחריג</li><li><span dir="ltr">ES|QL</span>: תחילת התקלה לפי דקה</li><li>מהקפיצה בשיהוי ישר אל הלוגים</li></ul></div>
+  <div class="st in4" style="--c:var(--blue)"><div class="n">03</div><h3>דשבורדים</h3><div class="w">Build with AI</div><ul><li>מתארים את הדשבורד והוא נבנה</li><li>ייצוא ישיר ל-Kibana</li><li>היסטוריית גרסאות, Diff ושחזור</li></ul></div>
+  <div class="st in4" style="--c:var(--teal-d);animation-delay:.3s"><div class="n">04</div><h3>טרייסים</h3><div class="w">APM</div><ul><li>מפת שירותים: <span dir="ltr">cart</span> במרכז</li><li>פעולה נכשלת אחת וה-Exception שלה</li><li>מעבר מטרייס ללוגים בלחיצה אחת</li><li>ה-LLM Spans של הסוכן עצמו</li></ul></div>
+  <div class="st in5" style="--c:var(--orange)"><div class="n">05</div><h3>התראות ותיקון</h3><div class="w">Close the loop</div><ul><li>קצב שריפת SLO ובדיקות Synthetics</li><li>יצירת חוק התראה משאילתת ה-<span dir="ltr">ES|QL</span></li><li>תיקון מתוך Claude וצפייה בהתאוששות</li></ul></div>
+</div>
+<div class="you in5" data-d="2"><span class="ask">ואז</span><span class="txt">במה פתוחה. <b>תביאו שאלה אמיתית מתקלה אחרונה אצלכם</b> ונענה עליה בלייב.</span></div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">כללי המשחק</span><p>אפשר לעצור ולשאול בכל רגע. אם שלב פחות מעניין אתכם, נדלג עליו. אם תרצו לראות משהו שלא מופיע ברשימה, ננסה אותו במקום.</p></div>
+</div>
+<script src="../js/eweb.js"></script>
+<script src="../js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 20, y: 10, w: 520, h: 250, seed: 19, blobs: 4, thr: .58}); })();
+</script>
+</body>
+</html>

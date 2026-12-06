@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>What's next</title>
+<link rel="stylesheet" href="css/eweb.css">
+<style>
+  h1{font-size:96px;line-height:.94;letter-spacing:-4px;margin-top:64px}
+  .sub{font-size:19px;max-width:470px;margin-top:22px}
+  .dxs{margin-top:24px;width:470px;display:flex;flex-direction:column;gap:12px}
+  .dx ol{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--char)}
+  .dx ol li+li{margin-top:3px}
+  .cta{margin-top:26px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  #hero{left:600px;top:0;width:680px;height:720px}
+  html[data-density="1"] h1{margin-top:200px}
+  html[data-density="2"] h1{margin-top:150px}
+  html[data-density="4"] h1{margin-top:60px;font-size:80px;letter-spacing:-3.2px}
+  html[data-density="5"] h1{margin-top:48px;font-size:70px;letter-spacing:-2.8px}
+</style>
+</head>
+<body data-foot="Elastic Observability · Next Steps">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Elastic Observability · <b>Next Steps</b></div>
+  <h1 class="in2">What’s<br><span class="b">next.</span></h1>
+  <p class="sub in3" data-d="2">A proof of concept on your services, your cluster, your questions. Small enough to start this month.</p>
+  <div class="dxs in4" data-d="3">
+    <div class="dx"><span class="dxk">A POC that fits in a sprint</span><ol><li><b>Pick the services</b> and the questions you want answered.</li><li><b>Logs and alerts first:</b> patterns, ES|QL rules, SLOs on day one.</li><li><b>Instrument one service</b> with OpenTelemetry; see its map the same day.</li><li><b>Connect Claude</b> via MCP and ask the same questions from your desk.</li></ol></div>
+    <div class="dx pink" data-d="4"><span class="dxk">Try it today</span><p>The open-source MCP App installs against an existing Elastic cluster in one file, with your API key.</p></div>
+  </div>
+  <div class="cta in5"><a class="btn fill" href="https://github.com/elastic/example-mcp-app-observability" target="_blank" rel="noopener" style="text-decoration:none;pointer-events:auto;cursor:pointer;position:relative;z-index:6">github.com/elastic/example-mcp-app-observability&nbsp;↗</a><a class="btn" href="https://www.elastic.co/observability" target="_blank" rel="noopener" style="text-decoration:none;pointer-events:auto;cursor:pointer;position:relative;z-index:6">elastic.co/observability&nbsp;↗</a></div>
+</div>
+<svg id="hero" class="iso" viewBox="0 0 680 720"></svg>
+<script src="js/eweb.js"></script>
+<script src="js/fuckslides.js"></script>
+<script>
+(function(){
+  EW.dots({x: 640, y: 30, w: 640, h: 660, seed: 4, blobs: 6, thr: .5});
+  const sc = EW.iso(document.getElementById('hero'), {ox: 300, oy: 300, s: .8});
+  sc.rect({x: -30, y: -30, w: 330, d: 330, z: 0, delay: .05, dash: '2 4'});
+  sc.box({x: 0, y: 0, w: 270, d: 270, h: 46, c: 'blue', delay: .1, drop: 60, snap: false, order: -1000});
+  sc.box({x: 22, y: 150, w: 44, d: 100, h: 118, z: 46, c: 'slate', stroke: false, delay: .3, drop: 50, order: 100});
+  sc.box({x: 78, y: 150, w: 44, d: 100, h: 88, z: 46, c: 'slate', stroke: false, delay: .36, drop: 50, order: 100});
+  sc.box({x: 134, y: 150, w: 44, d: 100, h: 58, z: 46, c: 'slate', stroke: false, delay: .42, drop: 50, order: 100});
+  sc.box({x: 190, y: 26, w: 60, d: 60, h: 76, z: 46, c: 'teal', delay: .5, drop: 50, order: 70});
+  sc.box({x: 72, y: 34, w: 80, d: 80, h: 80, z: 46, c: 'pink', delay: .7, drop: 150, order: 50});
+  sc.box({x: 60, y: 22, w: 104, d: 104, h: 104, z: 46, c: 'glass', wire: true, inner: true, stroke: '#343741', delay: .95, drop: 0, snap: false, order: 60});
+  sc.label({at: [164, 22, 46 + 90], side: 'r', len: 50, title: 'Elastic nightshift', sub: 'Autonomous SRE', raw: true, delay: 1.2});
+  sc.label({at: [22, 250, 46 + 100], side: 'l', len: 60, title: 'Signals', sub: 'Logs · metrics · traces', delay: 1.1});
+  sc.label({at: [250, 26, 46 + 38], side: 'r', len: 40, title: 'Your agents', sub: 'MCP · A2A', delay: 1.25});
+  sc.label({at: [270, 60, 23], side: 'r', len: 36, title: 'Elasticsearch', sub: 'You already run it', delay: 1.35});
+  sc.run();
+})();
+</script>
+</body>
+</html>

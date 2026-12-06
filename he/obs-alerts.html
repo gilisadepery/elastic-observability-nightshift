@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>התראות שתופסות את התקלה ראשונות</title>
+<link rel="stylesheet" href="../css/eweb-he.css">
+<style>
+  h1{font-size:50px;max-width:600px}
+  .sub{font-size:16.5px;max-width:560px}
+  .cmp{position:absolute;right:72px;top:276px;width:560px;display:grid;grid-template-columns:1fr 1fr;gap:14px;z-index:2}
+  .c{border:1px solid var(--line);background:#fff;padding:12px 14px 10px;min-height:250px}
+  .c.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+  .c .tag{display:flex;align-items:center;gap:8px}.c.ink .tag{color:#fff}
+  .c h3{font:600 17px var(--sans);margin:8px 0 4px}
+  .c p{font-size:12px;line-height:1.45;color:var(--grey)}.c.ink p{color:#C5CBD6}
+  .c svg{width:100%;height:70px;margin-top:8px;overflow:visible;direction:ltr}
+  .c .cap{font:500 11px var(--sans);color:var(--grey);margin-top:4px}
+  .c.ink .cap{color:#98A2B3}
+  /* alert card mock on left */
+  .card{position:absolute;left:72px;right:672px;top:276px;z-index:2;background:#fff;border:1px solid var(--ink);box-shadow:10px 10px 0 var(--blue-l);padding:16px 18px}
+  .card .hd{display:flex;align-items:center;justify-content:space-between;direction:ltr}
+  .card .nm{font:600 15px var(--mono);color:var(--ink)}
+  .sev{font:600 10px var(--mono);letter-spacing:.08em;padding:3px 9px;color:#fff;background:var(--pink)}
+  .card .ent{font-size:14px;font-weight:500;color:var(--ink);margin-top:8px}
+  .card .meta{font:400 10.5px var(--mono);color:var(--grey);margin-top:4px;direction:ltr;text-align:left}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .stats .l{font:500 10.5px var(--sans);color:var(--grey)}
+  .stats .v{font:500 24px 'Inter',var(--sans);letter-spacing:-1px;color:var(--blue);margin-top:3px;direction:ltr;text-align:right}
+  .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .acts .chip{font-size:10.5px;font-family:var(--sans)}
+  .kinds{position:absolute;left:72px;right:72px;top:548px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;z-index:2}
+  .k{border-top:1px solid var(--ink);padding-top:8px}
+  .k b{display:block;font:600 14px var(--sans);color:var(--ink)}
+  .k span{display:block;font-size:11.5px;line-height:1.4;color:var(--char);margin-top:2px}
+  .dxrow{position:absolute;left:72px;right:72px;top:640px;z-index:2}
+</style>
+</head>
+<body data-foot="Signals · התראות">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Signals · <b>Alerts</b></div>
+  <h1 class="in2">התראות שתופסות את זה <span class="b">ראשונות.</span></h1>
+  <p class="sub in3" data-d="3">ספים קבועים תמיד מפסידים מול עומסים משתנים והתנהגות משתמשים. מנוע ה-ML המובנה לומד איך נראית שגרה ומעיר אתכם רק באנומליה אמיתית.</p>
+</div>
+<div class="cmp" data-d="2">
+  <div class="c in3"><div class="tag"><i class="sw" style="background:var(--slate)"></i>ספים סטטיים</div><h3>עייפות התראות ותגובה מאוחרת</h3><p>סף קבוע שמפספס ב-03:00 בלילה ומציף התראות שווא בשיא העומס.</p>
+    <svg viewBox="0 0 240 70"><path d="M0,44 C20,40 30,52 50,46 S90,30 110,38 S150,56 170,34 S210,20 240,30" fill="none" stroke="#98A2B3" stroke-width="1.6"/><line x1="0" y1="30" x2="240" y2="30" stroke="#F04E98" stroke-width="1" stroke-dasharray="3 3"/><g fill="#F04E98"><circle cx="172" cy="33" r="3"/><circle cx="196" cy="24" r="3"/><circle cx="222" cy="26" r="3"/><circle cx="238" cy="30" r="3"/></g></svg>
+    <div class="cap">4 התראות · רק 1 אמיתית</div></div>
+  <div class="c ink in4"><div class="tag"><i class="sw" style="background:var(--teal)"></i>זיהוי אנומליות ב-ML</div><h3>לומד את הדפוס, מסמן את השבר</h3><p>אפס קונפיגורציה. לומד מחזוריות לכל שירות ומתריע רק על סטייה מהותית.</p>
+    <svg viewBox="0 0 240 70"><path d="M0,48 C20,34 30,54 50,40 S90,56 110,34 S150,58 170,36 S210,50 240,38" fill="none" stroke="#48EFCF" stroke-width="1.6"/><path d="M0,38 C20,26 30,44 50,30 S90,46 110,24 S150,48 170,26 S210,40 240,28 L240,50 C210,62 190,56 170,48 S150,70 110,46 S90,66 50,52 S20,64 0,58 Z" fill="rgba(72,239,207,.14)"/><circle cx="208" cy="14" r="4" fill="#F04E98"/><path d="M196,40 C200,30 204,16 208,14" fill="none" stroke="#F04E98" stroke-width="1.6"/></svg>
+    <div class="cap">התראה 1 · תקלה אמיתית 1 · חומרה 94</div></div>
+</div>
+<div class="card in4" data-d="2">
+  <div class="hd"><div class="nm">log-rate-spike · gateway</div><div class="sev">CRITICAL</div></div>
+  <div class="ent">קצב שגיאות גבוה פי 14 מהשגרה לאחר דיפלוי <code>policy-api:2.14.0</code></div>
+  <div class="meta">rule: ES|QL · FROM logs-* | WHERE log.level == "error" | STATS c = COUNT(*) BY service.name, BUCKET(@timestamp, 5 min)</div>
+  <div class="stats"><div><div class="l">בפועל</div><div class="v">2,310/5m</div></div><div><div class="l">שגרה</div><div class="v">164/5m</div></div><div><div class="l">תבנית מובילה</div><div class="v" style="font-size:13px;letter-spacing:0;font-family:var(--mono);margin-top:8px">connection reset…</div></div></div>
+  <div class="acts"><span class="chip on">Slack #gateway-oncall</span><span class="chip on">פתיחה ב-Discover</span><span class="chip on">הרצת Workflow: חקירה</span><span class="chip">שאל את ה-Agent</span></div>
+</div>
+<div class="kinds" data-d="3">
+  <div class="k in5"><b>חוקי ES|QL</b><span>כל שאילתה שכתבתם ב-Discover הופכת לחוק התראה בקליק אחד.</span></div>
+  <div class="k in5"><b>סף וקצב לוגים</b><span>ספירה, יחס או קצב של שורות לוג תואמות לפי כל קבוצה.</span></div>
+  <div class="k in5"><b>אנומליות ושינוי תבניות</b><span>מודלי ML על קצב לוגים, קטגוריות, זמני תגובה ושיעור שגיאות.</span></div>
+  <div class="k in5"><b>קצב שריפת SLO</b><span>מגדירים יעד שירות ומתריעים על שחיקת Error Budget לפני שהמשתמש נפגע.</span></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">לאן זה יוצא</span><p>Slack, מייל, PagerDuty, Jira, Webhooks או <b>Workflow שמתחיל לחקור עוד לפני שאדם פתח מסך</b>. ואפשר ליצור התראות גם ישירות מ-Claude דרך MCP.</p></div>
+</div>
+<script src="../js/eweb.js"></script>
+<script src="../js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 20, y: 10, w: 520, h: 250, seed: 23, blobs: 4, thr: .58}); })();
+</script>
+</body>
+</html>

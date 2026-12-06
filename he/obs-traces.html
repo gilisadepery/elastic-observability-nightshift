@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Traces עונים על ה״איפה״</title>
+<link rel="stylesheet" href="../css/eweb-he.css">
+<style>
+  h1{font-size:48px;max-width:620px}
+  .sub{font-size:16.5px;max-width:600px}
+  .map{position:absolute;left:60px;top:60px;width:500px;height:230px;z-index:2;direction:ltr}
+  .map svg{width:100%;height:100%;overflow:visible}
+  .map text{font-family:var(--mono);font-size:10.5px;fill:var(--char)}
+  .map .nm{font-weight:600;fill:var(--ink)}
+  .cols{position:absolute;left:72px;right:72px;top:300px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;z-index:2}
+  .c{border:1px solid var(--line);background:#fff;padding:14px 16px 12px;min-height:290px}
+  .c .tag{display:flex;align-items:center;gap:8px}
+  .c h3{font:600 20px var(--sans);margin:8px 0 4px}
+  .c p{font-size:12.5px;line-height:1.45;color:var(--grey)}
+  .c ul{list-style:none;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  .c li{font:400 12.5px/1.45 var(--sans);color:var(--char);padding:4px 14px 4px 0;position:relative}
+  .c li::before{content:'';position:absolute;right:0;top:11px;width:6px;height:1px;background:var(--ink)}
+  .c li b{font-weight:600;color:var(--ink)}
+  .c code{font:500 11px var(--mono);background:var(--bg);border:1px solid var(--line);padding:1px 5px}
+  .c.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+  .c.ink h3,.c.ink li b{color:#fff}.c.ink p,.c.ink li{color:#C5CBD6}.c.ink .tag{color:#fff}.c.ink li::before{background:var(--teal)}
+  .c.ink ul{border-color:rgba(255,255,255,.18)}
+  .c.ink code{background:#2A2D37;border-color:#3C404C;color:#fff}
+  .dxrow{position:absolute;left:72px;right:72px;top:620px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="Signals · Traces">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Signals · <b>Traces</b></div>
+  <h1 class="in2">לוגים עונים על למה. <span class="b">Traces עונים על איפה.</span></h1>
+  <p class="sub in3" data-d="3">מעקב אחרי בקשה בודדת לאורך כל השירותים, יחד עם הלוגים שכתבה והמטריקות שהזיזה: במקום אחד. מבוסס OpenTelemetry תקני, בצעד אחד וללא שכתוב קוד.</p>
+</div>
+<div class="map in4" data-d="2">
+  <svg viewBox="0 0 500 230">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#69707D"/></marker></defs>
+    <g stroke="#69707D" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+      <path d="M96,60 L170,60"/><path d="M254,60 L330,36"/><path d="M254,60 L330,96"/><path d="M414,36 L440,36"/><path d="M96,150 L170,150"/><path d="M254,150 L330,130"/>
+    </g>
+    <rect x="10" y="40" width="86" height="40" fill="#fff" stroke="#1D1E24"/><text x="53" y="57" text-anchor="middle" class="nm">gateway</text><text x="53" y="71" text-anchor="middle">p95 182ms</text>
+    <rect x="170" y="40" width="84" height="40" fill="#fff" stroke="#1D1E24"/><text x="212" y="57" text-anchor="middle" class="nm">policy-api</text><text x="212" y="71" text-anchor="middle">p95 410ms</text>
+    <rect x="330" y="16" width="84" height="40" fill="#F04E98" stroke="#1D1E24"/><text x="372" y="33" text-anchor="middle" class="nm" style="fill:#fff">auth</text><text x="372" y="47" text-anchor="middle" style="fill:#fff">err 4.1%</text>
+    <rect x="330" y="76" width="84" height="40" fill="#fff" stroke="#1D1E24"/><text x="372" y="93" text-anchor="middle" class="nm">postgres</text><text x="372" y="107" text-anchor="middle">p95 12ms</text>
+    <rect x="440" y="16" width="56" height="40" fill="#48EFCF" stroke="#1D1E24"/><text x="468" y="33" text-anchor="middle" class="nm">llm</text><text x="468" y="47" text-anchor="middle">tokens</text>
+    <rect x="10" y="130" width="86" height="40" fill="#fff" stroke="#1D1E24"/><text x="53" y="147" text-anchor="middle" class="nm">worker</text><text x="53" y="161" text-anchor="middle">queue</text>
+    <rect x="170" y="130" width="84" height="40" fill="#fff" stroke="#1D1E24"/><text x="212" y="147" text-anchor="middle" class="nm">indexer</text><text x="212" y="161" text-anchor="middle">p95 2.1s</text>
+    <rect x="330" y="150" width="84" height="40" fill="#D9E8FF" stroke="#1D1E24"/><text x="372" y="167" text-anchor="middle" class="nm">kafka</text><text x="372" y="181" text-anchor="middle">lag 0</text>
+  </svg>
+  <div style="direction:rtl;text-align:right;font:500 11px var(--sans);color:#98A2B3;margin-top:-22px;padding-right:84px">מפת שירותים חיה · נבנית אוטומטית מתוך ה-Traces ללא הגדרות</div>
+</div>
+<div class="cols" data-d="2">
+  <div class="c in3"><div class="tag"><i class="sw" style="background:var(--blue)"></i>מה מקבלים</div><h3>מסלול הבקשה מקצה לקצה</h3><p>כל Span וכל דילוג רשת, כולל הזמן שלקח והקריאה המדויקת שנכשלה.</p>
+    <ul data-d="3"><li><b>מפת שירותים ותלויות</b> שמתגלה אוטומטית</li><li><b>תרשים מפל (Waterfall)</b> שמראה איפה נשרף הזמן</li><li><b>Trace ← לוגים ← מטריקות</b> מקושרים לפי <code>trace.id</code></li><li>זמני תגובה, שגיאות וקצב תעבורה לכל Endpoint</li></ul></div>
+  <div class="c ink in4"><div class="tag"><i class="sw" style="background:var(--teal)"></i>מה נדרש</div><h3>צעד אחד עם OpenTelemetry</h3><p>ללא SDK קנייני. הפצת EDOT של Elastic היא OTel טהור (Upstream) עם ברירות מחדל מוכנות לעבודה.</p>
+    <ul data-d="3"><li><b>ללא שינוי קוד</b> ל-Java, Node.js, Python ו-.NET דרך דגל או משתנה סביבה</li><li><b>ב-Kubernetes:</b> אנוטציה אחת ל-Deployment וה-Operator מזריק הכול</li><li>או תנו ל-Claude לעשות זאת עם <code>instrument-java</code> ו-<code>instrument-python</code></li></ul></div>
+  <div class="c in5"><div class="tag"><i class="sw" style="background:var(--pink)"></i>מה זה פותח</div><h3>כיסוי מלא, לא רק ל-Tier-1</h3><p>רישוי לפי Agent הגביל בעבר APM לשירותי ליבה בלבד. OpenTelemetry הופך כיסוי של 100% לברירת מחדל.</p>
+    <ul data-d="3"><li>שדות ומטריקות מותאמים ברזולוציה מלאה</li><li>מעקב רציף דרך Load Balancers ושירותי חוץ</li><li>זיהוי אוטומטי של קורלציות איטיות ב-ML</li><li>קריאות LLM כ-Spans מלאים (בשקף הבא)</li></ul></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">מתחילים בקטן</span><p>מוסיפים OTel לשירות אחד, רואים מפת שירותים ו-Endpoints איטיים באותו יום, ומתרחבים משם. <b>הלוגים הקיימים מתחברים אוטומטית לפי trace.id.</b></p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">למה תקן פתוח</span><p>אפס נעילת ספק (Vendor Lock-in): אותה אינסטרומנטציה יודעת להזין כל יעד. Elastic שותפה מייסדת ב-OTel ותרמה לקהילה גם את מנוע ה-Profiling שלה.</p></div>
+</div>
+<script src="../js/eweb.js"></script>
+<script src="../js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 20, y: 10, w: 560, h: 270, seed: 12, blobs: 4, thr: .6}); })();
+</script>
+</body>
+</html>

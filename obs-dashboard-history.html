@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard version history</title>
+<link rel="stylesheet" href="css/eweb.css">
+<style>
+  h1{font-size:50px;letter-spacing:-1.8px;max-width:560px}
+  .sub{font-size:16.5px;max-width:520px}
+  .side{position:absolute;left:700px;right:72px;top:64px;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .k{border:1px solid var(--line);background:#fff;padding:11px 13px}
+  .k b{display:block;font:600 14.5px var(--sans);letter-spacing:-.3px;color:var(--ink)}
+  .k span{display:block;font-size:11.5px;line-height:1.4;color:var(--char);margin-top:3px}
+  /* version history mock */
+  .win{position:absolute;left:72px;right:72px;top:282px;height:296px;z-index:2;background:#fff;border:1px solid var(--ink);box-shadow:10px 10px 0 var(--blue-l);display:grid;grid-template-columns:1fr 1fr 250px;overflow:hidden}
+  .pane{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+  .pane .hd{height:30px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--bg);font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--grey)}
+  .pane .hd .v{border:1px solid var(--line);background:#fff;padding:1px 6px;color:var(--ink);text-transform:none;letter-spacing:0}
+  .code{font:400 10.5px/1.55 var(--mono);color:var(--char);padding:6px 0;overflow:hidden}
+  .ln{display:block;position:relative;padding-left:36px;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+  .ln i{font-style:normal;color:var(--grey-l);position:absolute;left:0;width:28px;text-align:right}
+  .ln.del{background:#FFE9EE}.ln.del i{color:var(--pink)}.ln.del mark{background:#FFC3D3;color:var(--ink)}
+  .ln.add{background:#E6FBF4}.ln.add i{color:var(--teal-d)}.ln.add mark{background:#B5F3E1;color:var(--ink)}
+  .ln .kw{color:var(--blue)}
+  .list{display:flex;flex-direction:column}
+  .list .hd{height:30px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid var(--line);background:var(--bg);font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--grey)}
+  .ver{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .ver.cur{background:var(--blue-l)}
+  .ver b{display:block;font:600 12px var(--sans);color:var(--ink)}
+  .ver span{display:block;font:400 10px var(--mono);color:var(--grey);margin-top:2px}
+  .ver .pill{font:600 9.5px var(--mono);letter-spacing:.06em;padding:3px 7px;border:1px solid var(--ink);color:var(--ink);background:#fff}
+  .ver.cur .pill{background:var(--ink);color:#fff}
+  .ver .rs{font:500 10px var(--mono);color:var(--blue);border:1px solid var(--blue);padding:3px 7px;background:#fff}
+  .dxrow{position:absolute;left:72px;right:72px;top:612px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="Dashboards · Version history">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Signals · <b>Dashboards</b> · New</div>
+  <h1 class="in2">Dashboards now have <span class="b">version history.</span></h1>
+  <p class="sub in3" data-d="3">See what changed, who changed it, and restore any previous version from the UI. Treat a dashboard like code.</p>
+</div>
+<div class="side in4" data-d="2">
+  <div class="k"><b>Diff between versions</b><span>Panels, layout and queries, side by side.</span></div>
+  <div class="k"><b>Restore in one click</b><span>No export, no JSON surgery.</span></div>
+  <div class="k"><b>Safe to experiment</b><span>Let the assistant reshape it. If it is worse, go back.</span></div>
+  <div class="k"><b>Also in Workflows</b><span>The same history UI already covers Workflows.</span></div>
+</div>
+<div class="win in5" data-d="2">
+  <div class="pane">
+    <div class="hd">Previous <span class="v">v2</span></div>
+    <div class="code">
+      <div class="ln"><i>104</i>{</div>
+      <div class="ln"><i>105</i>  <span class="kw">"grid"</span>: {</div>
+      <div class="ln del"><i>106</i>    "y": <mark>35</mark>,</div>
+      <div class="ln"><i>107</i>    "x": 24,</div>
+      <div class="ln"><i>108</i>    "w": 24,</div>
+      <div class="ln"><i>109</i>    "h": 33</div>
+      <div class="ln"><i>110</i>  },</div>
+      <div class="ln"><i>111</i>  <span class="kw">"config"</span>: {</div>
+      <div class="ln"><i>112</i>    "type": "xy",</div>
+      <div class="ln del"><i>113</i>    "title": "<mark>Errors</mark>",</div>
+      <div class="ln"><i>114</i>    "query": "FROM logs-* | WHERE …",</div>
+      <div class="ln"><i>115</i>    "legend": { "visibility": "visible" }</div>
+      <div class="ln"><i>116</i>  }</div>
+      <div class="ln"><i>117</i>},</div>
+    </div>
+  </div>
+  <div class="pane">
+    <div class="hd">Selected <span class="v">v3 · current</span></div>
+    <div class="code">
+      <div class="ln"><i>104</i>{</div>
+      <div class="ln"><i>105</i>  <span class="kw">"grid"</span>: {</div>
+      <div class="ln add"><i>106</i>    "y": <mark>26</mark>,</div>
+      <div class="ln"><i>107</i>    "x": 24,</div>
+      <div class="ln"><i>108</i>    "w": 24,</div>
+      <div class="ln"><i>109</i>    "h": 33</div>
+      <div class="ln"><i>110</i>  },</div>
+      <div class="ln"><i>111</i>  <span class="kw">"config"</span>: {</div>
+      <div class="ln"><i>112</i>    "type": "xy",</div>
+      <div class="ln add"><i>113</i>    "title": "<mark>Gateway · 5xx by endpoint</mark>",</div>
+      <div class="ln"><i>114</i>    "query": "FROM logs-* | WHERE …",</div>
+      <div class="ln"><i>115</i>    "legend": { "visibility": "visible" }</div>
+      <div class="ln"><i>116</i>  }</div>
+      <div class="ln"><i>117</i>},</div>
+    </div>
+  </div>
+  <div class="list">
+    <div class="hd">Versions</div>
+    <div class="ver cur"><div><b>3 seconds ago</b><span>you · 2 changes</span></div><span class="pill">v3 · current</span></div>
+    <div class="ver"><div><b>7 hours ago</b><span>assistant · 129 changes</span></div><span class="rs">Restore</span></div>
+    <div class="ver"><div><b>Yesterday</b><span>dana · 128 changes</span></div><span class="rs">Restore</span></div>
+  </div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">Why it matters to developers</span><p>Shared dashboards break when someone “just tweaks” a panel. History makes them <b>reviewable and reversible</b>, like any artifact you own.</p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">Competitive note</span><p>Closes one of the gaps teams used to cite against Grafana and Datadog.</p></div>
+</div>
+<script src="js/eweb.js"></script>
+<script src="js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 600, y: 200, w: 120, h: 70, seed: 8, blobs: 2, thr: .7}); })();
+</script>
+</body>
+</html>

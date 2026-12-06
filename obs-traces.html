@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Traces answer the where</title>
+<link rel="stylesheet" href="css/eweb.css">
+<style>
+  h1{font-size:50px;letter-spacing:-1.8px;max-width:620px}
+  .sub{font-size:16.5px;max-width:600px}
+  .map{position:absolute;left:720px;top:60px;width:500px;height:230px;z-index:2}
+  .map svg{width:100%;height:100%;overflow:visible}
+  .map text{font-family:var(--mono);font-size:10.5px;fill:var(--char)}
+  .map .nm{font-weight:600;fill:var(--ink)}
+  .cols{position:absolute;left:72px;right:72px;top:300px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;z-index:2}
+  .c{border:1px solid var(--line);background:#fff;padding:14px 16px 12px;min-height:290px}
+  .c .tag{display:flex;align-items:center;gap:8px}
+  .c h3{font:600 20px var(--sans);letter-spacing:-.5px;margin:8px 0 4px}
+  .c p{font-size:12.5px;line-height:1.45;color:var(--grey)}
+  .c ul{list-style:none;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  .c li{font:400 12.5px/1.45 var(--sans);color:var(--char);padding:4px 0 4px 14px;position:relative}
+  .c li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--ink)}
+  .c li b{font-weight:600;color:var(--ink)}
+  .c code{font:500 11.5px var(--mono);background:var(--bg);border:1px solid var(--line);padding:1px 5px}
+  .c.ink{background:var(--ink);border-color:var(--ink);color:#fff}
+  .c.ink h3,.c.ink li b{color:#fff}.c.ink p,.c.ink li{color:#C5CBD6}.c.ink .tag{color:#fff}.c.ink li::before{background:var(--teal)}
+  .c.ink ul{border-color:rgba(255,255,255,.18)}
+  .c.ink code{background:#2A2D37;border-color:#3C404C;color:#fff}
+  .dxrow{position:absolute;left:72px;right:72px;top:620px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="Signals · Traces">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Signals · <b>Traces</b></div>
+  <h1 class="in2">Logs answer why. <span class="b">Traces answer where.</span></h1>
+  <p class="sub in3" data-d="3">Follow one request across every service, with the logs it wrote and the metrics it moved, in the same place. Built on OpenTelemetry, so it is one step, not a rewrite.</p>
+</div>
+<div class="map in4" data-d="2">
+  <svg viewBox="0 0 500 230">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#69707D"/></marker></defs>
+    <g stroke="#69707D" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+      <path d="M96,60 L170,60"/><path d="M254,60 L330,36"/><path d="M254,60 L330,96"/><path d="M414,36 L440,36"/><path d="M96,150 L170,150"/><path d="M254,150 L330,130"/>
+    </g>
+    <rect x="10" y="40" width="86" height="40" fill="#fff" stroke="#1D1E24"/><text x="53" y="57" text-anchor="middle" class="nm">gateway</text><text x="53" y="71" text-anchor="middle">p95 182ms</text>
+    <rect x="170" y="40" width="84" height="40" fill="#fff" stroke="#1D1E24"/><text x="212" y="57" text-anchor="middle" class="nm">policy-api</text><text x="212" y="71" text-anchor="middle">p95 410ms</text>
+    <rect x="330" y="16" width="84" height="40" fill="#F04E98" stroke="#1D1E24"/><text x="372" y="33" text-anchor="middle" class="nm" style="fill:#fff">auth</text><text x="372" y="47" text-anchor="middle" style="fill:#fff">err 4.1%</text>
+    <rect x="330" y="76" width="84" height="40" fill="#fff" stroke="#1D1E24"/><text x="372" y="93" text-anchor="middle" class="nm">postgres</text><text x="372" y="107" text-anchor="middle">p95 12ms</text>
+    <rect x="440" y="16" width="56" height="40" fill="#48EFCF" stroke="#1D1E24"/><text x="468" y="33" text-anchor="middle" class="nm">llm</text><text x="468" y="47" text-anchor="middle">tokens</text>
+    <rect x="10" y="130" width="86" height="40" fill="#fff" stroke="#1D1E24"/><text x="53" y="147" text-anchor="middle" class="nm">worker</text><text x="53" y="161" text-anchor="middle">queue</text>
+    <rect x="170" y="130" width="84" height="40" fill="#fff" stroke="#1D1E24"/><text x="212" y="147" text-anchor="middle" class="nm">indexer</text><text x="212" y="161" text-anchor="middle">p95 2.1s</text>
+    <rect x="330" y="150" width="84" height="40" fill="#D9E8FF" stroke="#1D1E24"/><text x="372" y="167" text-anchor="middle" class="nm">kafka</text><text x="372" y="181" text-anchor="middle">lag 0</text>
+    <text x="10" y="215" style="fill:#98A2B3;font-size:10px;letter-spacing:.08em">SERVICE MAP · DISCOVERED FROM TRACES, NO CONFIG</text>
+  </svg>
+</div>
+<div class="cols" data-d="2">
+  <div class="c in3"><div class="tag"><i class="sw" style="background:var(--blue)"></i>What you get</div><h3>The request, end to end</h3><p>Every span, every hop, with the time it took and the call that failed.</p>
+    <ul data-d="3"><li><b>Service map</b> and dependencies, discovered automatically</li><li><b>Waterfall</b> per request: where the time went</li><li><b>Trace → logs → metrics</b> correlated by <code>trace.id</code></li><li>Latency, errors and throughput per endpoint</li></ul></div>
+  <div class="c ink in4"><div class="tag"><i class="sw" style="background:var(--teal)"></i>What it takes</div><h3>One OpenTelemetry step</h3><p>No vendor SDK. The Elastic Distribution of OpenTelemetry (EDOT) is upstream OTel with sane defaults.</p>
+    <ul data-d="3"><li><b>Zero-code</b> for Java, Node.js, Python, .NET: an agent flag or an env var</li><li><b>Kubernetes:</b> annotate the deployment, the operator injects it</li><li>Or let Claude do it: <code>instrument-java</code>, <code>instrument-python</code>, <code>instrument-dotnet</code> skills</li></ul></div>
+  <div class="c in5"><div class="tag"><i class="sw" style="background:var(--pink)"></i>What it unlocks</div><h3>Coverage, not tiers</h3><p>Per-agent licensing used to limit APM to tier-1 apps. OpenTelemetry makes 100% coverage the default.</p>
+    <ul data-d="3"><li>Custom attributes and metrics, full fidelity</li><li>Traces through load balancers and external services</li><li>ML health indicators and automatic latency correlations</li><li>LLM calls as spans, next slide</li></ul></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">Start small</span><p>Instrument one service, see its map and its slow endpoints the same day, grow from there. <b>The logs you already ship line up with the traces by trace.id.</b></p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">Why OTel matters</span><p>Standard APIs, no lock-in, and the same instrumentation feeds any backend. Elastic was a founding contributor and donated its profiler to the project.</p></div>
+</div>
+<script src="js/eweb.js"></script>
+<script src="js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 700, y: 10, w: 580, h: 270, seed: 12, blobs: 4, thr: .6}); })();
+</script>
+</body>
+</html>

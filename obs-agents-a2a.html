@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-density="3">
+<head>
+<meta charset="UTF-8">
+<title>Elastic in the agent you already use</title>
+<link rel="stylesheet" href="css/eweb.css">
+<style>
+  h1{font-size:50px;letter-spacing:-1.8px;max-width:760px}
+  .sub{font-size:16.5px;max-width:660px}
+  .cols{position:absolute;left:72px;right:72px;top:282px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;z-index:2}
+  .c{border:1px solid var(--line);background:#fff;padding:14px 16px 12px;min-height:226px}
+  .c .tag{display:flex;align-items:center;gap:8px}
+  .c h3{font:600 20px var(--sans);letter-spacing:-.5px;margin:8px 0 4px}
+  .c p{font-size:12.5px;line-height:1.45;color:var(--grey)}
+  .c ul{list-style:none;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  .c li{font:400 12.5px/1.45 var(--sans);color:var(--char);padding:4px 0 4px 14px;position:relative}
+  .c li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--ink)}
+  .c li b{font-weight:600;color:var(--ink)}
+  .c code{font:500 11px var(--mono);background:var(--bg);border:1px solid var(--line);padding:1px 5px}
+  .skills{position:absolute;left:72px;right:72px;top:540px;z-index:2;border-top:1px solid var(--ink);padding-top:10px}
+  .skills .lbl{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:8px;display:flex;gap:14px}
+  .skills .lbl b{color:var(--ink)}
+  .sk{display:flex;flex-wrap:wrap;gap:6px}
+  .sk span{font:500 10.5px var(--mono);border:1px solid var(--line);background:#fff;padding:4px 8px;color:var(--char)}
+  .sk span b{color:var(--blue);font-weight:600}
+  .dxrow{position:absolute;left:72px;right:72px;top:632px;display:grid;grid-template-columns:1fr 1fr;gap:24px;z-index:2}
+</style>
+</head>
+<body data-foot="Agentic · MCP · A2A · Workflows">
+<div class="z">
+  <div class="eyebrow in1" data-d="3">Agentic · <b>Meet you where you work</b></div>
+  <h1 class="in2">Elastic in the agent <span class="b">you already use.</span></h1>
+  <p class="sub in3" data-d="3">Claude on the desk, an orchestrator in the platform, a workflow behind an alert. Elastic plugs into all three. Nobody switches tools.</p>
+</div>
+<div class="cols" data-d="2">
+  <div class="c in3"><div class="tag"><i class="sw" style="background:var(--blue)"></i>01 · MCP</div><h3>From the developer’s desk</h3><p>Claude Desktop, Claude Code, Cursor, VS Code. One MCP server, tools plus skills, zero custom engineering.</p>
+    <ul data-d="3"><li><b>Elastic Cloud ships an MCP server</b> out of the box</li><li>Open-source MCP App with six SRE tools and matching skills</li><li>Results render as cards in the chat, not raw JSON</li></ul></div>
+  <div class="c in4"><div class="tag"><i class="sw" style="background:var(--pink)"></i>02 · A2A</div><h3>From your own agents</h3><p>Build an agent in Elastic Agent Builder and call it from any orchestrator over the Agent-to-Agent protocol. Or the reverse.</p>
+    <ul data-d="3"><li>Your orchestrator stays the front door</li><li>Elastic’s agent brings data access, ES|QL and SRE know-how</li><li>Same identity and permissions as the user asking</li></ul></div>
+  <div class="c in5"><div class="tag"><i class="sw" style="background:var(--teal-d)"></i>03 · Workflows</div><h3>From an alert</h3><p>Alert fires, a workflow investigates: pod context, anomalies, upstream health, recent changes, a root-cause hypothesis.</p>
+    <ul data-d="3"><li>Runs inside Elastic, no desk required</li><li>Agents as steps, workflows as tools</li><li>Hands the result to Slack, a ticket, or your agent</li></ul></div>
+</div>
+<div class="skills in5" data-d="3">
+  <div class="lbl"><b>Agent skills for Observability</b><span>open source · github.com/elastic/agent-skills</span></div>
+  <div class="sk"><span><b>logs-search</b> search and filter logs with ES|QL</span><span><b>service-health</b> APM, SLOs, alerts, ML in one view</span><span><b>slo-management</b> create and manage SLOs</span><span><b>llm-observability</b> tokens, cost, latency, errors</span><span><b>instrument-java</b> · <b>instrument-python</b> · <b>instrument-dotnet</b> add EDOT to an app</span></div>
+</div>
+<div class="dxrow">
+  <div class="dx" data-d="4"><span class="dxk">What we will show live</span><p>A health check and an incident question asked in Claude, answered from the cluster, with the same answer reachable from Kibana. <b>Same data, two front doors.</b></p></div>
+  <div class="dx pink" data-d="5"><span class="dxk">And then</span><p>The next section is what happens when the agent is the one on call: Elastic nightshift.</p></div>
+</div>
+<script src="js/eweb.js"></script>
+<script src="js/fuckslides.js"></script>
+<script>
+(function(){ EW.dots({x: 860, y: 10, w: 420, h: 240, seed: 27, blobs: 4, thr: .58}); })();
+</script>
+</body>
+</html>
